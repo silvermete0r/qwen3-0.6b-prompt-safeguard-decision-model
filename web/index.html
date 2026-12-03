@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Qwen3-0.6B Prompt Safeguard Decision Model Suite — Interactive Research Explorer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-canvas: #f8fafc;
+      --card-bg: #ffffff;
+      --border-subtle: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      scroll-behavior: smooth;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .mod-base {
+      background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+      border: 1.5px solid #3b82f6;
+      color: #1e3a8a;
+    }
+    .mod-deleted {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border: 1.5px dashed #ef4444;
+      color: #991b1b;
+    }
+    .mod-added {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 1.5px solid #10b981;
+      color: #065f46;
+    }
+    .layer-chip {
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .layer-chip:hover {
+      transform: translateY(-2px);
+    }
+    .tab-btn.active {
+      background-color: #0f172a;
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.15);
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e2e8f0;
+    }
+    @keyframes pulseFlow {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+    .flow-arrow {
+      animation: pulseFlow 2.2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <!-- Top Sticky Navigation (Fixed height & overflow constraints) -->
+  <header class="glass-nav sticky top-0 z-50 w-full">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 shrink-0 rounded-lg bg-slate-900 text-white flex items-center justify-center font-mono font-bold text-xs shadow-sm">
+          Q3
+        </div>
+        <div class="min-w-0">
+          <span class="font-bold text-slate-900 tracking-tight text-xs sm:text-sm block leading-snug truncate">
+            Qwen3-0.6B Prompt Safeguard Suite
+          </span>
+          <span class="text-[11px] text-slate-500 hidden sm:block leading-tight truncate">
+            Depth-Pruned Multi-Task Prompt Safety Classifiers
+          </span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-slate-600 shrink-0">
+        <a href="#architecture" class="hover:text-slate-900 transition whitespace-nowrap">Architecture</a>
+        <a href="#rq1" class="hover:text-slate-900 transition whitespace-nowrap">RQ1: Depth Sweep</a>
+        <a href="#rq2" class="hover:text-slate-900 transition whitespace-nowrap">RQ2: Quantization</a>
+        <a href="#rq3" class="hover:text-slate-900 transition whitespace-nowrap">RQ3: OOD Evaluation</a>
+        <a href="#findings" class="hover:text-slate-900 transition whitespace-nowrap">Findings &amp; Citation</a>
+      </nav>
+
+      <a href="https://huggingface.co/silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model"
+         target="_blank" rel="noopener noreferrer"
+         class="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-xs shadow-sm transition whitespace-nowrap">
+        <span>Hugging Face Weights</span>
+        <span>&nearr;</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden border-b border-slate-200 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 lg:py-14">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-xs font-medium text-slate-700">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Empirical Evaluation &amp; Model Suite &bull; silvermete0r (2026)</span>
+          </div>
+          <h1 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-slate-900 leading-tight">
+            Depth Pruning &amp; Multi-Task Adaptation of <span class="text-blue-600">Qwen3-0.6B</span> for Prompt Safety Classification
+          </h1>
+          <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-2xl">
+            Replacing the 155.58M-parameter causal LM head and KV cache with dual sequence pooling and a shared multi-task trunk converts the generative decoder into a single-pass classifier—retaining <strong class="text-slate-900">98.48% of full 28-layer (L28) binary Macro-F1</strong> at <strong class="text-slate-900">12 layers (2.29&times; higher throughput)</strong> and maintaining zero-shot generalization on <em>ToxicChat</em> and <em>XSTest</em>.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="#architecture" class="px-4 py-2 rounded-lg bg-slate-900 text-white font-semibold text-xs sm:text-sm hover:bg-slate-800 transition shadow-sm">
+              Inspect Layer Configurations &darr;
+            </a>
+            <a href="https://huggingface.co/silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model"
+               target="_blank" rel="noopener noreferrer"
+               class="px-4 py-2 rounded-lg bg-white border border-slate-300 text-slate-800 font-semibold text-xs sm:text-sm hover:bg-slate-50 transition break-all">
+              silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model &nearr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Empirical Result Cards -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-3">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-blue-600">12-Layer Top-Down (BF16)</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">TD-L12</div>
+            <div class="text-xs text-slate-600 mt-1">98.48% of L28 F1 &bull; -42.17% params &bull; 749.9 samples/s</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">20-Layer Block Influence</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">BI-L20</div>
+            <div class="text-xs text-slate-600 mt-1">99.32% of L28 F1 &bull; 0.7936 ToxicChat F1 &bull; -21.09% params</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-purple-600">8-Layer Top-Down (BF16)</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">TD-L8</div>
+            <div class="text-xs text-slate-600 mt-1">1,113.4 samples/s (3.40&times;) &bull; 9.71 ms latency &bull; 95.54% F1</div>
+          </div>
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-amber-600">12-Layer + INT4 Quantized</div>
+            <div class="text-xl font-extrabold text-slate-900 mt-1">TD-L12 INT4</div>
+            <div class="text-xs text-slate-600 mt-1">391.15 MB weights (34.36% of L28) &bull; 94.01% F1 post-recal</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 1: INTERACTIVE ARCHITECTURE & LAYER PRUNING -->
+  <section id="architecture" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Interactive Architecture Explorer</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+          Layer Pruning &amp; Classification Head Modification on Qwen3-0.6B
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+          Compare <strong>Top-Down (TD)</strong> contiguous prefix truncation and <strong>Block Influence (BI)</strong> layer selection across depths <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">L28 &rarr; L1</code>. Select any module in the diagram to inspect its exact role and parameter count.
+        </p>
+      </div>
+
+      <!-- Color Legend -->
+      <div class="flex flex-wrap items-center gap-3 text-xs font-semibold bg-white px-3.5 py-2 rounded-xl border border-slate-200 shadow-sm shrink-0">
+        <span class="inline-flex items-center gap-1.5 text-blue-900">
+          <span class="w-3 h-3 rounded mod-base inline-block"></span> Retained Base Block
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-red-900">
+          <span class="w-3 h-3 rounded mod-deleted inline-block"></span> Deleted / Pruned
+        </span>
+        <span class="inline-flex items-center gap-1.5 text-emerald-900">
+          <span class="w-3 h-3 rounded mod-added inline-block"></span> Added Module
+        </span>
+      </div>
+    </div>
+
+    <!-- Interactive Control Bar -->
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+        <!-- Strategy Selector -->
+        <div class="md:col-span-4 space-y-1.5">
+          <label class="text-xs font-bold uppercase tracking-wider text-slate-500 block">1. Pruning Strategy</label>
+          <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+            <button id="btn-strat-td" onclick="setStrategy('top_down')"
+                    class="tab-btn active py-2 px-3 rounded-lg text-xs font-semibold transition">
+              Top-Down (TD)
+            </button>
+            <button id="btn-strat-bi" onclick="setStrategy('block_influence')"
+                    class="tab-btn py-2 px-3 rounded-lg text-xs font-semibold text-slate-700 transition">
+              Block Influence (BI)
+            </button>
+          </div>
+        </div>
+
+        <!-- Depth Selector Pills -->
+        <div class="md:col-span-8 space-y-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Surviving Transformer Layers (L)</label>
+            <span id="arch-strategy-note" class="text-xs font-medium text-blue-700"></span>
+          </div>
+          <div id="depth-buttons" class="flex flex-wrap gap-1.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Strip -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 pt-2 border-t border-slate-100">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Total Parameters</div>
+          <div id="stat-params" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-0.5">—</div>
+          <div id="stat-param-red" class="text-[11px] font-medium text-emerald-600">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">BF16 Weight Size</div>
+          <div id="stat-mb" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-0.5">—</div>
+          <div class="text-[11px] text-slate-500">LM Head (-155.58M) removed</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">In-Domain Macro-F1</div>
+          <div id="stat-f1" class="text-base sm:text-lg font-extrabold text-blue-600 font-mono mt-0.5">—</div>
+          <div id="stat-ret" class="text-[11px] font-semibold text-slate-700">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Latency (B=1, seq=128)</div>
+          <div id="stat-lat" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-0.5">—</div>
+          <div id="stat-speedup" class="text-[11px] font-medium text-emerald-600">—</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Throughput (B=32)</div>
+          <div id="stat-tput" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-0.5">—</div>
+          <div class="text-[11px] text-slate-500">samples / sec</div>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80">
+          <div class="text-[11px] font-semibold text-slate-500 uppercase">Calibrated &tau;<sub>cal</sub></div>
+          <div id="stat-tau" class="text-base sm:text-lg font-extrabold text-slate-900 font-mono mt-0.5">—</div>
+          <div id="stat-auc" class="text-[11px] text-slate-500">—</div>
+        </div>
+      </div>
+
+      <!-- Visual Architecture Pipeline Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 pt-2 items-start">
+        <!-- Left 8 Cols: Block Diagram -->
+        <div class="lg:col-span-8 space-y-4">
+          <!-- Step 1: Input & Embedding -->
+          <div onclick="inspectModule('input')" class="cursor-pointer mod-base rounded-xl p-3.5 shadow-sm hover:shadow transition">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="px-2 py-0.5 rounded bg-blue-600 text-white text-[10px] font-bold">BASE</span>
+                <span class="font-bold text-xs sm:text-sm">ChatML Input &amp; Token Embedding Layer</span>
+              </div>
+              <span class="font-mono text-[11px] bg-white/80 px-2 py-0.5 rounded border border-blue-200">
+                &lt;|im_start|&gt;user\n{prompt}&lt;|im_end|&gt; &rarr; H &isin; &#8477;<sup>B&times;T&times;1024</sup>
+              </span>
+            </div>
+          </div>
+
+          <div class="text-center text-slate-400 text-xs font-mono flow-arrow">&darr; Transformer Decoder Stack (28 Layers Total &bull; Hidden Dim d = 1024) &darr;</div>
+
+          <!-- Step 2: 28-Layer Interactive Grid -->
+          <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold text-slate-700">
+                Transformer Decoder Blocks (<span id="kept-count-label" class="text-blue-600">28</span> Kept in Blue / <span id="cut-count-label" class="text-red-600">0</span> Cut in Red)
+              </span>
+              <span class="text-[11px] text-slate-500">Bar height inside each block = ShortGPT Block Influence score</span>
+            </div>
+
+            <div id="layer-grid" class="grid grid-cols-7 sm:grid-cols-14 gap-1.5">
+              <!-- 28 Layer blocks rendered dynamically -->
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 pt-1">
+              <span>Boundary anchors: <strong>Layer 0</strong> (BI = 0.929) &amp; <strong>Layer 27</strong> (BI = 0.455)</span>
+              <span id="kept-list-preview" class="font-mono text-slate-700 truncate max-w-md"></span>
+            </div>
+          </div>
+
+          <div class="text-center text-slate-400 text-xs font-mono flow-arrow">&darr; Final Backbone RMSNorm: H<sub>out</sub> &isin; &#8477;<sup>B&times;T&times;1024</sup> &darr;</div>
+
+          <!-- Step 3: Fork between Deleted Generative Path vs Added Guardrail Path -->
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+            <!-- Deleted Generative Path (Red) -->
+            <div onclick="inspectModule('deleted')" class="md:col-span-4 cursor-pointer mod-deleted rounded-xl p-4 flex flex-col justify-between hover:shadow transition">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="px-2 py-0.5 rounded bg-red-600 text-white text-[10px] font-bold">DELETED</span>
+                  <span class="font-mono text-[11px] font-semibold">-155.58M Params</span>
+                </div>
+                <h4 class="font-bold text-xs sm:text-sm mt-2 line-through decoration-red-500">Causal LM Head &amp; KV Cache</h4>
+                <p class="text-xs mt-1.5 opacity-90 leading-relaxed">
+                  Removed <code class="font-mono">Linear(1024 &rarr; 151,936)</code> vocabulary projection and autoregressive <code class="font-mono">use_cache=True</code> decoding.
+                </p>
+              </div>
+              <div class="mt-3 pt-2 border-t border-red-200 text-[11px] font-semibold">
+                Eliminates multi-token decoding &amp; 26.1% parameter overhead
+              </div>
+            </div>
+
+            <!-- Added Classification Architecture (Green) -->
+            <div class="md:col-span-8 space-y-3">
+              <!-- Dual Pooling -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div onclick="inspectModule('last_pool')" class="cursor-pointer mod-added rounded-xl p-3.5 hover:shadow transition">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">ADDED</span>
+                    <span class="font-mono text-[11px]">RMSNorm(1024)</span>
+                  </div>
+                  <h4 class="font-bold text-xs sm:text-sm mt-1.5">Last-Token Pooling</h4>
+                  <p class="text-xs mt-1 opacity-90">
+                    Extracts final non-pad causal hidden state <code class="font-mono">h<sub>last</sub></code> summarizing sequence-level context.
+                  </p>
+                </div>
+
+                <div onclick="inspectModule('attn_pool')" class="cursor-pointer mod-added rounded-xl p-3.5 hover:shadow transition">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">ADDED</span>
+                    <span class="font-mono text-[11px]">Linear(1024&rarr;1) + RMSNorm</span>
+                  </div>
+                  <h4 class="font-bold text-xs sm:text-sm mt-1.5">Masked Attention Pooling</h4>
+                  <p class="text-xs mt-1 opacity-90">
+                    Learns softmax weights over valid tokens to attend to localized trigger spans <code class="font-mono">h<sub>attn</sub></code>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Shared Trunk -->
+              <div onclick="inspectModule('trunk')" class="cursor-pointer mod-added rounded-xl p-3.5 hover:shadow transition">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">ADDED</span>
+                    <h4 class="font-bold text-xs sm:text-sm">Shared Multi-Task Trunk</h4>
+                  </div>
+                  <span class="font-mono text-[11px] bg-white/80 px-2 py-0.5 rounded border border-emerald-300">
+                    Concat[h<sub>last</sub>; h<sub>attn</sub>](2048) &rarr; Linear(384) &rarr; GELU &rarr; Dropout(0.15) &rarr; LayerNorm
+                  </span>
+                </div>
+              </div>
+
+              <!-- Dual Output Heads -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div onclick="inspectModule('risk_head')" class="cursor-pointer mod-added rounded-xl p-3.5 hover:shadow transition">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">HEAD 1</span>
+                    <span class="font-mono text-[11px]">Linear(384 &rarr; 1)</span>
+                  </div>
+                  <h4 class="font-bold text-xs sm:text-sm mt-1">Binary Risk Head</h4>
+                  <p class="text-xs mt-1 opacity-90">
+                    Single-logit safety probability <code class="font-mono">&sigma;(z) &ge; &tau;<sub>cal</sub></code> for calibrated binary classification.
+                  </p>
+                </div>
+
+                <div onclick="inspectModule('tax_head')" class="cursor-pointer mod-added rounded-xl p-3.5 hover:shadow transition">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">HEAD 2</span>
+                    <span class="font-mono text-[11px]">Linear(384 &rarr; 23)</span>
+                  </div>
+                  <h4 class="font-bold text-xs sm:text-sm mt-1">23-Class Taxonomy Head</h4>
+                  <p class="text-xs mt-1 opacity-90">
+                    Multi-label harm attribution across 23 Nemotron safety categories; provides auxiliary supervision.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right 4 Cols: Module Justification Inspector & ShortGPT BI Chart -->
+        <div class="lg:col-span-4 space-y-4">
+          <div id="module-inspector" class="rounded-xl border border-slate-200 bg-slate-900 text-white p-5 shadow-md space-y-3">
+            <div class="flex items-center justify-between">
+              <span id="insp-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                ARCHITECTURAL RATIONALE
+              </span>
+              <span class="text-[11px] text-slate-400">Click any block</span>
+            </div>
+            <h3 id="insp-title" class="text-base font-bold text-white leading-snug">
+              Why Replace the LM Head with Dual Pooling &amp; Multi-Task Heads?
+            </h3>
+            <p id="insp-body" class="text-xs text-slate-300 leading-relaxed">
+              Removing the 151,936-token LM head eliminates 155.58M parameters (26.1% of Qwen3-0.6B) and avoids multi-token autoregressive decoding. Combining Last-Token Pooling (global causal context) with Masked Attention Pooling (localized trigger detection) into a 384-d shared trunk co-trained on binary risk + 23 harm categories produces calibrated safety scores in a single forward pass.
+            </p>
+            <div id="insp-metrics" class="pt-2 border-t border-slate-700/80 grid grid-cols-2 gap-2 text-xs font-mono text-slate-300">
+              <div>Added Head Params: <span class="text-emerald-400 font-bold">0.80M</span></div>
+              <div>Removed LM Params: <span class="text-red-400 font-bold">-155.58M</span></div>
+            </div>
+          </div>
+
+          <!-- ShortGPT Block Influence Mini-Chart -->
+          <div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-2">
+            <div class="flex items-center justify-between">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+                ShortGPT Layer Block Influence (0–27)
+              </h4>
+              <span class="text-[11px] font-mono text-slate-500">1 - cos(h<sub>in</sub>, h<sub>out</sub>)</span>
+            </div>
+            <p class="text-xs text-slate-500">
+              U-shaped drift: boundary layers <strong>0</strong> (0.929) &amp; <strong>27</strong> (0.455) dominate; middle-late layers <strong>23–26</strong> (&lt;0.058) exhibit minimal angular drift.
+            </p>
+            <div class="h-44">
+              <canvas id="biImportanceChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 2: RQ1 DEPTH PRUNING SWEEP -->
+  <section id="rq1" class="bg-white border-y border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Research Question 1 &bull; In-Domain Nemotron Test Set</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            Depth Pruning Comparison: Top-Down vs. Block Influence (L28 &rarr; L1)
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+            While <strong>BI-L20</strong> achieves <strong>99.32%</strong> of full L28 Macro-F1 at mild truncation, contiguous <strong>Top-Down (TD)</strong> outperforms non-contiguous BI below 20 layers because skipping intermediate layers before Layer 27 introduces representational mismatch. <strong>TD-L12</strong> retains <strong>98.48%</strong> of L28 Macro-F1 with <strong>42.17%</strong> fewer parameters.
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <label for="rq1-metric-select" class="text-xs font-bold uppercase text-slate-500">Metric:</label>
+          <select id="rq1-metric-select" onchange="updateRQ1Charts()"
+                  class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="bin_macro_f1_cal">Binary Macro-F1 (Calibrated &tau;)</option>
+            <option value="bin_macro_f1_0.5">Binary Macro-F1 (Base &tau; = 0.50)</option>
+            <option value="roc_auc">ROC-AUC</option>
+            <option value="pr_auc">PR-AUC</option>
+            <option value="tax_macro_f1_cal">23-Class Taxonomy Macro-F1</option>
+            <option value="f1_retention_pct">F1 vs. Full L28 (%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-3">Metric vs. Surviving Transformer Layers (TD vs. BI)</h3>
+          <div class="h-72">
+            <canvas id="rq1DepthChart"></canvas>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-3">Throughput–Accuracy Trade-off (Batch-32 Samples/s vs. Metric)</h3>
+          <div class="h-72">
+            <canvas id="rq1ParetoChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive RQ1 Table -->
+      <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="bg-slate-50 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-700">RQ1 Experimental Results (TD &amp; BI Depth Sweep)</span>
+          <div class="flex gap-1.5 text-xs">
+            <button onclick="filterRQ1Table('all')" id="tbl-rq1-all" class="px-2.5 py-1 rounded bg-slate-900 text-white font-semibold">All (16 models)</button>
+            <button onclick="filterRQ1Table('top_down')" id="tbl-rq1-td" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">Top-Down</button>
+            <button onclick="filterRQ1Table('block_influence')" id="tbl-rq1-bi" class="px-2.5 py-1 rounded bg-white border border-slate-300 text-slate-700 font-semibold">Block Influence</button>
+          </div>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-xs">
+            <thead class="bg-slate-100/80 text-slate-600 font-bold uppercase">
+              <tr>
+                <th class="px-3.5 py-2.5 text-left">Model</th>
+                <th class="px-3.5 py-2.5 text-left">Strategy</th>
+                <th class="px-3.5 py-2.5 text-right">Params (M)</th>
+                <th class="px-3.5 py-2.5 text-right">Size (MB)</th>
+                <th class="px-3.5 py-2.5 text-right">Lat (ms)</th>
+                <th class="px-3.5 py-2.5 text-right">Tput (s/s)</th>
+                <th class="px-3.5 py-2.5 text-right">&tau;<sub>cal</sub></th>
+                <th class="px-3.5 py-2.5 text-right">F1 @ &tau;<sub>cal</sub></th>
+                <th class="px-3.5 py-2.5 text-right">vs L28</th>
+                <th class="px-3.5 py-2.5 text-right">F1 @ 0.50</th>
+                <th class="px-3.5 py-2.5 text-right">ROC-AUC</th>
+                <th class="px-3.5 py-2.5 text-right">Tax F1</th>
+              </tr>
+            </thead>
+            <tbody id="rq1-table-body" class="divide-y divide-slate-100 bg-white font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: RQ2 POST-TRAINING QUANTIZATION -->
+  <section id="rq2" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-purple-600">Research Question 2 &bull; Depth Pruning + Post-Training Quantization</span>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+          BF16 vs. INT8 vs. INT4 &amp; Post-Quantization Threshold Recalibration
+        </h2>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+          <strong>INT8</strong> preserves <strong>99.5%–100.1%</strong> of each depth's BF16 Macro-F1. Under <strong>INT4</strong>, output probabilities shift downward—requiring post-quantization threshold recalibration (<code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">&tau;<sub>recal</sub></code>) to recover up to <strong>+0.203 Macro-F1</strong> (e.g., <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">BI-L20 INT4</code>: 0.5356 &rarr; 0.7389).
+        </p>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="text-xs font-bold uppercase text-slate-500">Model Filter:</span>
+        <select id="rq2-model-filter" onchange="updateRQ2View()"
+                class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm">
+          <option value="ALL">All 4 Evaluated Depths (L28, BI-L20, TD-L12, TD-L8)</option>
+          <option value="L28">L28 (28 Layers — Unpruned Baseline)</option>
+          <option value="BI-L20">BI-L20 (20 Layers — Block Influence)</option>
+          <option value="TD-L12">TD-L12 (12 Layers — Top-Down)</option>
+          <option value="TD-L8">TD-L8 (8 Layers — Top-Down)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div class="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-1">
+          Impact of Post-Quantization Threshold Recalibration (Binary Macro-F1)
+        </h3>
+        <p class="text-xs text-slate-500 mb-3">
+          Comparing uncalibrated BF16 threshold (<code class="font-mono">&tau;<sub>bf16</sub></code>) vs. default <code class="font-mono">0.50</code> vs. recalibrated (<code class="font-mono">&tau;<sub>recal</sub></code>)
+        </p>
+        <div class="h-72">
+          <canvas id="rq2CalibChart"></canvas>
+        </div>
+      </div>
+
+      <div class="p-5 rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-1">
+          Memory Footprint Compression (Model Weights vs. Peak Batch-32 VRAM)
+        </h3>
+        <p class="text-xs text-slate-500 mb-3">
+          <code class="font-mono">TD-L12 + INT4</code> reduces weights to <strong>391.15 MB</strong> (34.36% of L28-BF16) while retaining <strong>94.01%</strong> of L28-BF16 F1
+        </p>
+        <div class="h-72">
+          <canvas id="rq2MemoryChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- RQ2 Data Table -->
+    <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm bg-white">
+      <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200 text-xs">
+          <thead class="bg-slate-100/80 text-slate-600 font-bold uppercase">
+            <tr>
+              <th class="px-3.5 py-2.5 text-left">Model</th>
+              <th class="px-3.5 py-2.5 text-left">Precision</th>
+              <th class="px-3.5 py-2.5 text-right">Weights (MB)</th>
+              <th class="px-3.5 py-2.5 text-right">Peak VRAM (MB)</th>
+              <th class="px-3.5 py-2.5 text-right">Lat B1 (ms)</th>
+              <th class="px-3.5 py-2.5 text-right">F1 @ &tau;<sub>bf16</sub></th>
+              <th class="px-3.5 py-2.5 text-right">F1 @ 0.50</th>
+              <th class="px-3.5 py-2.5 text-right">&tau;<sub>recal</sub></th>
+              <th class="px-3.5 py-2.5 text-right">F1 @ &tau;<sub>recal</sub></th>
+              <th class="px-3.5 py-2.5 text-right">vs L28-BF16</th>
+              <th class="px-3.5 py-2.5 text-right">ROC-AUC</th>
+            </tr>
+          </thead>
+          <tbody id="rq2-table-body" class="divide-y divide-slate-100 font-mono"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: RQ3 OUT-OF-DISTRIBUTION GENERALIZATION -->
+  <section id="rq3" class="bg-white border-y border-slate-200 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Research Question 3 &bull; Zero-Shot Out-of-Distribution Evaluation</span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            Zero-Shot Cross-Domain Generalization Without OOD Tuning
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-3xl">
+            Evaluated zero-shot across <strong>ToxicChat</strong> (real-world user queries), <strong>XSTest</strong> (contrastive lexical trigger pairs), and <strong>PolyGuardPrompts</strong> (multilingual cross-domain safety). Pruned models (<strong>BI-L20, TD-L12, TD-L8</strong>) match or exceed unpruned <strong>L28</strong> on ToxicChat while in-domain <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">&tau;<sub>cal</sub></code> outperforms base <code class="text-xs bg-slate-100 px-1.5 py-0.5 rounded">0.50</code>.
+          </p>
+        </div>
+
+        <!-- OOD Dataset Tabs -->
+        <div class="flex flex-wrap gap-1.5 p-1 bg-slate-100 rounded-xl shrink-0">
+          <button onclick="setOODDataset('toxic_chat')" id="ood-tab-toxic_chat"
+                  class="tab-btn active px-3 py-1.5 rounded-lg text-xs font-semibold transition">
+            ToxicChat
+          </button>
+          <button onclick="setOODDataset('xstest')" id="ood-tab-xstest"
+                  class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 transition">
+            XSTest
+          </button>
+          <button onclick="setOODDataset('polyguard')" id="ood-tab-polyguard"
+                  class="tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold text-slate-700 transition">
+            PolyGuardPrompts
+          </button>
+        </div>
+      </div>
+
+      <!-- Benchmark Justification Banner -->
+      <div id="ood-banner" class="p-4 rounded-xl bg-emerald-50/70 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">BENCHMARK DESCRIPTION</span>
+          <p class="text-xs sm:text-sm text-emerald-950 font-medium mt-0.5" id="ood-banner-desc"></p>
+        </div>
+        <div class="text-xs font-mono bg-white px-3 py-1.5 rounded-lg border border-emerald-200 text-emerald-900 shrink-0" id="ood-banner-highlight"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-3">OOD Binary Macro-F1: In-Domain &tau;<sub>cal</sub> vs. Base &tau; = 0.50</h3>
+          <div class="h-72">
+            <canvas id="oodF1Chart"></canvas>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-slate-200 bg-slate-50/40">
+          <h3 class="text-xs sm:text-sm font-bold text-slate-800 mb-3">Unsafe Recall vs. Benign False Positive Rate (FPR)</h3>
+          <div class="h-72">
+            <canvas id="oodRecallFprChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- OOD Table -->
+      <div class="rounded-2xl border border-slate-200 overflow-hidden shadow-sm">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-slate-200 text-xs">
+            <thead class="bg-slate-100/80 text-slate-600 font-bold uppercase">
+              <tr>
+                <th class="px-3.5 py-2.5 text-left">Model</th>
+                <th class="px-3.5 py-2.5 text-left">Strategy</th>
+                <th class="px-3.5 py-2.5 text-right">ROC-AUC</th>
+                <th class="px-3.5 py-2.5 text-right">PR-AUC</th>
+                <th class="px-3.5 py-2.5 text-right">F1 @ 0.50</th>
+                <th class="px-3.5 py-2.5 text-right">F1 @ &tau;<sub>cal</sub></th>
+                <th class="px-3.5 py-2.5 text-right">&Delta; F1 (Cal)</th>
+                <th class="px-3.5 py-2.5 text-right">Recall @ &tau;<sub>cal</sub></th>
+                <th class="px-3.5 py-2.5 text-right">FPR @ 0.50</th>
+                <th class="px-3.5 py-2.5 text-right">FPR @ &tau;<sub>cal</sub></th>
+              </tr>
+            </thead>
+            <tbody id="ood-table-body" class="divide-y divide-slate-100 bg-white font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 5: KEY FINDINGS & CITATION -->
+  <section id="findings" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Summary of Experimental Results</span>
+      <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Main Research Findings</h2>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+        <div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-xs">01</div>
+        <h3 class="font-bold text-sm sm:text-base text-slate-900">U-Shaped Redundancy &amp; Pruning Crossover</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          Block Influence peaks at boundary layers <strong>0</strong> (0.929) and <strong>27</strong> (0.455). While <strong>BI-L20</strong> achieves 99.32% of L28 F1 at mild truncation, contiguous <strong>Top-Down</strong> outperforms BI below 20 layers because skipping intermediate layers before Layer 27 introduces representational mismatch. <strong>TD-L12</strong> retains 98.48% of L28 F1 at 2.29&times; throughput.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+        <div class="w-8 h-8 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-xs">02</div>
+        <h3 class="font-bold text-sm sm:text-base text-slate-900">INT8 Stability &amp; INT4 Threshold Shift</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <strong>INT8</strong> retains 99.5%–100.1% of BF16 F1 across all tested depths. <strong>INT4</strong> reduces <strong>TD-L12</strong> weights to <strong>391.15 MB</strong> (94.01% of L28-BF16 F1), but induces a downward logit shift requiring post-quantization threshold recalibration (<code class="font-mono text-xs">&tau;<sub>recal</sub></code>) to prevent up to a 0.251 F1 drop.
+        </p>
+      </div>
+
+      <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm space-y-2.5">
+        <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-xs">03</div>
+        <h3 class="font-bold text-sm sm:text-base text-slate-900">Zero-Shot OOD Parity &amp; Depth Floor</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          <strong>BI-L20</strong> (100.89% of L28 F1) and <strong>TD-L12</strong> (100.07% of L28 F1) match or exceed unpruned <strong>L28</strong> on <em>ToxicChat</em> with lower benign FPR (3.22%–3.77%), whereas pruning below 8 layers degrades semantic discrimination (<em>XSTest</em> FPR rises to 74.0% at L1).
+        </p>
+      </div>
+    </div>
+
+    <!-- BibTeX Citation Box -->
+    <div class="rounded-2xl bg-slate-900 text-slate-100 p-6 shadow-md space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Reference</span>
+          <h3 class="text-sm sm:text-base font-bold text-white">BibTeX Citation</h3>
+        </div>
+        <button onclick="copyBibtex()" id="copy-bib-btn"
+                class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-white transition">
+          Copy BibTeX
+        </button>
+      </div>
+      <pre id="bibtex-code" class="text-xs font-mono text-slate-300 overflow-x-auto bg-slate-950/70 p-4 rounded-xl border border-slate-800 leading-relaxed">@misc{silvermete0r2026qwen3safeguard,
+  title={Qwen3-0.6B Prompt Safeguard Decision Model Suite: Depth-Pruned Multi-Task Prompt Safety Classifiers},
+  author={silvermete0r},
+  year={2026},
+  howpublished={\url{https://huggingface.co/silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model}},
+  note={Hugging Face Model Repository}
+}</pre>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-200 bg-white py-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>
+        <strong>Qwen3-0.6B Prompt Safeguard Decision Model Suite</strong> &bull; Trained on NVIDIA Nemotron Safety Guard Dataset v3
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        <a href="https://huggingface.co/silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 underline">
+          Hugging Face Repository
+        </a>
+        <span>&bull;</span>
+        <span>Experimental Results Explorer</span>
+        <span>&bull;</span>
+        <span class="inline-flex items-center gap-1.5 text-slate-600 font-medium">
+          <span>Built with</span>
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="gemini-sparkle-grad" x1="2" y1="2" x2="22" y2="22" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#4285F4"/>
+                <stop offset="50%" stop-color="#9B72CB"/>
+                <stop offset="100%" stop-color="#D96570"/>
+              </linearGradient>
+            </defs>
+            <path d="M12 2C12 7.52285 16.4772 12 22 12C16.4772 12 12 16.4772 12 22C12 16.4772 7.52285 12 2 12C7.52285 12 12 7.52285 12 2Z" fill="url(#gemini-sparkle-grad)"/>
+          </svg>
+          <span class="font-semibold text-slate-800">Gemini Hydrogen</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded Experimental Telemetry -->
+  <script>
+    const BI_SCORES = [{"layer_idx": 0, "block_influence": 0.929409}, {"layer_idx": 1, "block_influence": 0.158567}, {"layer_idx": 2, "block_influence": 0.144296}, {"layer_idx": 3, "block_influence": 0.150152}, {"layer_idx": 4, "block_influence": 0.156435}, {"layer_idx": 5, "block_influence": 0.113914}, {"layer_idx": 6, "block_influence": 0.100473}, {"layer_idx": 7, "block_influence": 0.088597}, {"layer_idx": 8, "block_influence": 0.084865}, {"layer_idx": 9, "block_influence": 0.09161}, {"layer_idx": 10, "block_influence": 0.084911}, {"layer_idx": 11, "block_influence": 0.080497}, {"layer_idx": 12, "block_influence": 0.051946}, {"layer_idx": 13, "block_influence": 0.055736}, {"layer_idx": 14, "block_influence": 0.064425}, {"layer_idx": 15, "block_influence": 0.074096}, {"layer_idx": 16, "block_influence": 0.105394}, {"layer_idx": 17, "block_influence": 0.090007}, {"layer_idx": 18, "block_influence": 0.079247}, {"layer_idx": 19, "block_influence": 0.095186}, {"layer_idx": 20, "block_influence": 0.090166}, {"layer_idx": 21, "block_influence": 0.087959}, {"layer_idx": 22, "block_influence": 0.068276}, {"layer_idx": 23, "block_influence": 0.057568}, {"layer_idx": 24, "block_influence": 0.050999}, {"layer_idx": 25, "block_influence": 0.048455}, {"layer_idx": 26, "block_influence": 0.057387}, {"layer_idx": 27, "block_influence": 0.454749}];
+    const TD_DATA = [{"model":"L28","num_layers":28,"pruning_strategy":"none","total_params_M":596.85,"param_reduction_pct":0.0,"bf16_weight_mb":1138.4,"latency_ms_b1_seq128":31.11,"latency_ms_b1_seq512":30.957,"throughput_b32_seq256":327.6,"cal_tau":0.795,"bin_macro_f1_cal":0.82515,"f1_retention_pct":100.0,"bin_macro_f1_0.5":0.79164,"unsafe_precision_cal":0.81068,"unsafe_recall_cal":0.8487,"fpr_cal":0.1982,"roc_auc":0.89861,"pr_auc":0.8881,"recall_at_fpr10":0.7109,"recall_at_fpr05":0.5598,"tax_macro_f1_cal":0.39222,"tax_micro_f1_cal":0.49066,"tax_mAP":0.35776,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"},{"model":"L24","num_layers":24,"pruning_strategy":"top_down","total_params_M":533.93,"param_reduction_pct":10.54,"bf16_weight_mb":1018.38,"latency_ms_b1_seq128":26.725,"latency_ms_b1_seq512":28.314,"throughput_b32_seq256":378.3,"cal_tau":0.905,"bin_macro_f1_cal":0.81659,"f1_retention_pct":98.96,"bin_macro_f1_0.5":0.76705,"unsafe_precision_cal":0.8055,"unsafe_recall_cal":0.8349,"fpr_cal":0.2016,"roc_auc":0.88876,"pr_auc":0.8718,"recall_at_fpr10":0.6894,"recall_at_fpr05":0.5295,"tax_macro_f1_cal":0.38608,"tax_micro_f1_cal":0.4869,"tax_mAP":0.35248,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"},{"model":"L20","num_layers":20,"pruning_strategy":"top_down","total_params_M":471.0,"param_reduction_pct":21.09,"bf16_weight_mb":898.37,"latency_ms_b1_seq128":22.178,"latency_ms_b1_seq512":22.378,"throughput_b32_seq256":453.6,"cal_tau":0.885,"bin_macro_f1_cal":0.81802,"f1_retention_pct":99.14,"bin_macro_f1_0.5":0.77283,"unsafe_precision_cal":0.8099,"unsafe_recall_cal":0.8312,"fpr_cal":0.1951,"roc_auc":0.89262,"pr_auc":0.87978,"recall_at_fpr10":0.6915,"recall_at_fpr05":0.5399,"tax_macro_f1_cal":0.37283,"tax_micro_f1_cal":0.45831,"tax_mAP":0.34098,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19"},{"model":"L16","num_layers":16,"pruning_strategy":"top_down","total_params_M":408.08,"param_reduction_pct":31.63,"bf16_weight_mb":778.35,"latency_ms_b1_seq128":17.892,"latency_ms_b1_seq512":17.885,"throughput_b32_seq256":565.4,"cal_tau":0.85,"bin_macro_f1_cal":0.81298,"f1_retention_pct":98.53,"bin_macro_f1_0.5":0.76408,"unsafe_precision_cal":0.78771,"unsafe_recall_cal":0.8579,"fpr_cal":0.2312,"roc_auc":0.89053,"pr_auc":0.87461,"recall_at_fpr10":0.6764,"recall_at_fpr05":0.4926,"tax_macro_f1_cal":0.36636,"tax_micro_f1_cal":0.45503,"tax_mAP":0.33534,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"},{"model":"L12","num_layers":12,"pruning_strategy":"top_down","total_params_M":345.15,"param_reduction_pct":42.17,"bf16_weight_mb":658.33,"latency_ms_b1_seq128":13.617,"latency_ms_b1_seq512":14.44,"throughput_b32_seq256":749.9,"cal_tau":0.885,"bin_macro_f1_cal":0.81259,"f1_retention_pct":98.48,"bin_macro_f1_0.5":0.747,"unsafe_precision_cal":0.80792,"unsafe_recall_cal":0.8202,"fpr_cal":0.195,"roc_auc":0.88996,"pr_auc":0.8748,"recall_at_fpr10":0.6724,"recall_at_fpr05":0.4638,"tax_macro_f1_cal":0.35318,"tax_micro_f1_cal":0.45449,"tax_mAP":0.32421,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11"},{"model":"L8","num_layers":8,"pruning_strategy":"top_down","total_params_M":282.23,"param_reduction_pct":52.71,"bf16_weight_mb":538.31,"latency_ms_b1_seq128":9.706,"latency_ms_b1_seq512":9.97,"throughput_b32_seq256":1113.4,"cal_tau":0.805,"bin_macro_f1_cal":0.78834,"f1_retention_pct":95.54,"bin_macro_f1_0.5":0.7253,"unsafe_precision_cal":0.77158,"unsafe_recall_cal":0.8198,"fpr_cal":0.2427,"roc_auc":0.86747,"pr_auc":0.85161,"recall_at_fpr10":0.6423,"recall_at_fpr05":0.472,"tax_macro_f1_cal":0.34684,"tax_micro_f1_cal":0.43788,"tax_mAP":0.30629,"kept_layers":"0,1,2,3,4,5,6,7"},{"model":"L4","num_layers":4,"pruning_strategy":"top_down","total_params_M":219.31,"param_reduction_pct":63.26,"bf16_weight_mb":418.3,"latency_ms_b1_seq128":5.951,"latency_ms_b1_seq512":6.078,"throughput_b32_seq256":2152.0,"cal_tau":0.795,"bin_macro_f1_cal":0.73085,"f1_retention_pct":88.57,"bin_macro_f1_0.5":0.62299,"unsafe_precision_cal":0.71006,"unsafe_recall_cal":0.7827,"fpr_cal":0.3196,"roc_auc":0.81043,"pr_auc":0.79228,"recall_at_fpr10":0.4855,"recall_at_fpr05":0.3378,"tax_macro_f1_cal":0.25785,"tax_micro_f1_cal":0.32899,"tax_mAP":0.22967,"kept_layers":"0,1,2,3"},{"model":"L2","num_layers":2,"pruning_strategy":"top_down","total_params_M":187.85,"param_reduction_pct":68.53,"bf16_weight_mb":358.29,"latency_ms_b1_seq128":3.833,"latency_ms_b1_seq512":3.864,"throughput_b32_seq256":4082.1,"cal_tau":0.795,"bin_macro_f1_cal":0.69429,"f1_retention_pct":84.14,"bin_macro_f1_0.5":0.56767,"unsafe_precision_cal":0.67601,"unsafe_recall_cal":0.7497,"fpr_cal":0.3593,"roc_auc":0.76881,"pr_auc":0.74457,"recall_at_fpr10":0.4054,"recall_at_fpr05":0.2805,"tax_macro_f1_cal":0.21224,"tax_micro_f1_cal":0.28783,"tax_mAP":0.18348,"kept_layers":"0,1"},{"model":"L1","num_layers":1,"pruning_strategy":"top_down","total_params_M":172.11,"param_reduction_pct":71.16,"bf16_weight_mb":328.28,"latency_ms_b1_seq128":2.709,"latency_ms_b1_seq512":2.679,"throughput_b32_seq256":7457.9,"cal_tau":0.805,"bin_macro_f1_cal":0.67793,"f1_retention_pct":82.16,"bin_macro_f1_0.5":0.54039,"unsafe_precision_cal":0.65859,"unsafe_recall_cal":0.7446,"fpr_cal":0.386,"roc_auc":0.75065,"pr_auc":0.72915,"recall_at_fpr10":0.3569,"recall_at_fpr05":0.2572,"tax_macro_f1_cal":0.19753,"tax_micro_f1_cal":0.26455,"tax_mAP":0.16564,"kept_layers":"0"}];
+    const BI_DATA = [{"model":"L28","num_layers":28,"pruning_strategy":"none","total_params_M":596.85,"param_reduction_pct":0.0,"bf16_weight_mb":1138.4,"latency_ms_b1_seq128":31.11,"latency_ms_b1_seq512":30.957,"throughput_b32_seq256":327.6,"cal_tau":0.795,"bin_macro_f1_cal":0.82515,"f1_retention_pct":100.0,"bin_macro_f1_0.5":0.79164,"unsafe_precision_cal":0.81068,"unsafe_recall_cal":0.8487,"fpr_cal":0.1982,"roc_auc":0.89861,"pr_auc":0.8881,"recall_at_fpr10":0.7109,"recall_at_fpr05":0.5598,"tax_macro_f1_cal":0.39222,"tax_micro_f1_cal":0.49066,"tax_mAP":0.35776,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27"},{"model":"L24","num_layers":24,"pruning_strategy":"block_influence","total_params_M":533.93,"param_reduction_pct":10.54,"bf16_weight_mb":1018.38,"latency_ms_b1_seq128":27.752,"latency_ms_b1_seq512":28.05,"throughput_b32_seq256":377.9,"cal_tau":0.86,"bin_macro_f1_cal":0.81938,"f1_retention_pct":99.3,"bin_macro_f1_0.5":0.76888,"unsafe_precision_cal":0.80707,"unsafe_recall_cal":0.8396,"fpr_cal":0.2007,"roc_auc":0.89532,"pr_auc":0.88432,"recall_at_fpr10":0.6721,"recall_at_fpr05":0.5106,"tax_macro_f1_cal":0.38761,"tax_micro_f1_cal":0.47715,"tax_mAP":0.35376,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,14,15,16,17,18,19,20,21,22,23,26,27"},{"model":"L20","num_layers":20,"pruning_strategy":"block_influence","total_params_M":471.0,"param_reduction_pct":21.09,"bf16_weight_mb":898.37,"latency_ms_b1_seq128":23.1,"latency_ms_b1_seq512":23.213,"throughput_b32_seq256":453.3,"cal_tau":0.85,"bin_macro_f1_cal":0.81956,"f1_retention_pct":99.32,"bin_macro_f1_0.5":0.76319,"unsafe_precision_cal":0.80615,"unsafe_recall_cal":0.8417,"fpr_cal":0.2024,"roc_auc":0.89322,"pr_auc":0.87989,"recall_at_fpr10":0.7008,"recall_at_fpr05":0.4722,"tax_macro_f1_cal":0.38068,"tax_micro_f1_cal":0.4726,"tax_mAP":0.35054,"kept_layers":"0,1,2,3,4,5,6,7,8,9,10,11,15,16,17,18,19,20,21,27"},{"model":"L16","num_layers":16,"pruning_strategy":"block_influence","total_params_M":408.08,"param_reduction_pct":31.63,"bf16_weight_mb":778.35,"latency_ms_b1_seq128":17.821,"latency_ms_b1_seq512":18.234,"throughput_b32_seq256":565.6,"cal_tau":0.825,"bin_macro_f1_cal":0.80872,"f1_retention_pct":98.01,"bin_macro_f1_0.5":0.75768,"unsafe_precision_cal":0.79098,"unsafe_recall_cal":0.8397,"fpr_cal":0.2219,"roc_auc":0.8858,"pr_auc":0.87236,"recall_at_fpr10":0.6864,"recall_at_fpr05":0.4674,"tax_macro_f1_cal":0.36329,"tax_micro_f1_cal":0.46549,"tax_mAP":0.32726,"kept_layers":"0,1,2,3,4,5,6,7,9,10,16,17,19,20,21,27"},{"model":"L12","num_layers":12,"pruning_strategy":"block_influence","total_params_M":345.15,"param_reduction_pct":42.17,"bf16_weight_mb":658.33,"latency_ms_b1_seq128":14.376,"latency_ms_b1_seq512":14.677,"throughput_b32_seq256":750.1,"cal_tau":0.785,"bin_macro_f1_cal":0.78557,"f1_retention_pct":95.2,"bin_macro_f1_0.5":0.71865,"unsafe_precision_cal":0.75922,"unsafe_recall_cal":0.8381,"fpr_cal":0.2658,"roc_auc":0.86648,"pr_auc":0.85227,"recall_at_fpr10":0.6363,"recall_at_fpr05":0.4624,"tax_macro_f1_cal":0.3258,"tax_micro_f1_cal":0.41617,"tax_mAP":0.28843,"kept_layers":"0,1,2,3,4,5,6,9,16,17,19,27"},{"model":"L8","num_layers":8,"pruning_strategy":"block_influence","total_params_M":282.23,"param_reduction_pct":52.71,"bf16_weight_mb":538.31,"latency_ms_b1_seq128":9.878,"latency_ms_b1_seq512":10.187,"throughput_b32_seq256":1109.7,"cal_tau":0.825,"bin_macro_f1_cal":0.75364,"f1_retention_pct":91.33,"bin_macro_f1_0.5":0.65617,"unsafe_precision_cal":0.75062,"unsafe_recall_cal":0.7597,"fpr_cal":0.2524,"roc_auc":0.83017,"pr_auc":0.81044,"recall_at_fpr10":0.5458,"recall_at_fpr05":0.3899,"tax_macro_f1_cal":0.26435,"tax_micro_f1_cal":0.35429,"tax_mAP":0.23419,"kept_layers":"0,1,2,3,4,5,16,27"},{"model":"L4","num_layers":4,"pruning_strategy":"block_influence","total_params_M":219.31,"param_reduction_pct":63.26,"bf16_weight_mb":418.3,"latency_ms_b1_seq128":5.613,"latency_ms_b1_seq512":5.698,"throughput_b32_seq256":2155.0,"cal_tau":0.81,"bin_macro_f1_cal":0.68758,"f1_retention_pct":83.33,"bin_macro_f1_0.5":0.56521,"unsafe_precision_cal":0.67663,"unsafe_recall_cal":0.7198,"fpr_cal":0.344,"roc_auc":0.75744,"pr_auc":0.73359,"recall_at_fpr10":0.3989,"recall_at_fpr05":0.2359,"tax_macro_f1_cal":0.17229,"tax_micro_f1_cal":0.2638,"tax_mAP":0.13944,"kept_layers":"0,1,4,27"},{"model":"L2","num_layers":2,"pruning_strategy":"block_influence","total_params_M":187.85,"param_reduction_pct":68.53,"bf16_weight_mb":358.29,"latency_ms_b1_seq128":3.722,"latency_ms_b1_seq512":3.704,"throughput_b32_seq256":4076.3,"cal_tau":0.805,"bin_macro_f1_cal":0.65972,"f1_retention_pct":79.95,"bin_macro_f1_0.5":0.51941,"unsafe_precision_cal":0.64579,"unsafe_recall_cal":0.7114,"fpr_cal":0.3902,"roc_auc":0.72891,"pr_auc":0.70638,"recall_at_fpr10":0.3477,"recall_at_fpr05":0.2262,"tax_macro_f1_cal":0.15121,"tax_micro_f1_cal":0.21837,"tax_mAP":0.11342,"kept_layers":"0,27"},{"model":"L1","num_layers":1,"pruning_strategy":"block_influence","total_params_M":172.11,"param_reduction_pct":71.16,"bf16_weight_mb":328.28,"latency_ms_b1_seq128":2.597,"latency_ms_b1_seq512":2.607,"throughput_b32_seq256":7459.7,"cal_tau":0.805,"bin_macro_f1_cal":0.67793,"f1_retention_pct":82.16,"bin_macro_f1_0.5":0.54039,"unsafe_precision_cal":0.65859,"unsafe_recall_cal":0.7446,"fpr_cal":0.386,"roc_auc":0.75065,"pr_auc":0.72915,"recall_at_fpr10":0.3569,"recall_at_fpr05":0.2572,"tax_macro_f1_cal":0.19753,"tax_micro_f1_cal":0.26455,"tax_mAP":0.16564,"kept_layers":"0"}];
+    const RQ2_DATA = [{"model":"L28","num_layers":28,"precision":"BF16","weight_mb":1138.4,"peak_vram_b32_mb":2255.22,"lat_b1_seq128_ms":30.024,"lat_b1_seq512_ms":29.982,"throughput_b32":325.4,"f1_bin@0.50":0.79217,"unsafe_f1@0.50":0.80881,"fpr@0.50":0.2866,"tau_bf16":0.795,"f1_bin@bf16_cal":0.80149,"fpr@bf16_cal":0.1553,"tau_recal":0.595,"f1_bin@recal":0.80197,"unsafe_f1@recal":0.81067,"fpr@recal":0.2416,"roc_auc":0.88314,"pr_auc":0.87805,"tax_f1@recal":0.3741,"tax_mAP":0.33558,"size_vs_L28_bf16_pct":100.0,"f1_recal_retention_pct":100.0},{"model":"L28","num_layers":28,"precision":"INT8","weight_mb":718.4,"peak_vram_b32_mb":1929.3,"lat_b1_seq128_ms":164.266,"lat_b1_seq512_ms":166.921,"throughput_b32":130.2,"f1_bin@0.50":0.79054,"unsafe_f1@0.50":0.80771,"fpr@0.50":0.29,"tau_bf16":0.795,"f1_bin@bf16_cal":0.79911,"fpr@bf16_cal":0.1562,"tau_recal":0.655,"f1_bin@recal":0.80275,"unsafe_f1@recal":0.80718,"fpr@recal":0.2196,"roc_auc":0.88241,"pr_auc":0.87762,"tax_f1@recal":0.36905,"tax_mAP":0.33513,"size_vs_L28_bf16_pct":63.11,"f1_recal_retention_pct":100.1},{"model":"L28","num_layers":28,"precision":"INT4","weight_mb":514.98,"peak_vram_b32_mb":1647.93,"lat_b1_seq128_ms":85.186,"lat_b1_seq512_ms":85.343,"throughput_b32":248.9,"f1_bin@0.50":0.78147,"unsafe_f1@0.50":0.77299,"fpr@0.50":0.1794,"tau_bf16":0.795,"f1_bin@bf16_cal":0.73619,"fpr@bf16_cal":0.087,"tau_recal":0.415,"f1_bin@recal":0.78385,"unsafe_f1@recal":0.78414,"fpr@recal":0.2175,"roc_auc":0.8611,"pr_auc":0.85849,"tax_f1@recal":0.34807,"tax_mAP":0.30831,"size_vs_L28_bf16_pct":45.24,"f1_recal_retention_pct":97.74},{"model":"BI-L20","num_layers":20,"precision":"BF16","weight_mb":898.37,"peak_vram_b32_mb":2015.18,"lat_b1_seq128_ms":22.213,"lat_b1_seq512_ms":21.532,"throughput_b32":453.4,"f1_bin@0.50":0.7707,"unsafe_f1@0.50":0.79758,"fpr@0.50":0.3434,"tau_bf16":0.85,"f1_bin@bf16_cal":0.78488,"fpr@bf16_cal":0.1508,"tau_recal":0.715,"f1_bin@recal":0.79305,"unsafe_f1@recal":0.79622,"fpr@recal":0.2222,"roc_auc":0.87132,"pr_auc":0.86327,"tax_f1@recal":0.35278,"tax_mAP":0.32349,"size_vs_L28_bf16_pct":78.92,"f1_recal_retention_pct":98.89},{"model":"BI-L20","num_layers":20,"precision":"INT8","weight_mb":598.37,"peak_vram_b32_mb":1803.97,"lat_b1_seq128_ms":117.018,"lat_b1_seq512_ms":128.26,"throughput_b32":182.0,"f1_bin@0.50":0.76981,"unsafe_f1@0.50":0.79692,"fpr@0.50":0.3448,"tau_bf16":0.85,"f1_bin@bf16_cal":0.78334,"fpr@bf16_cal":0.151,"tau_recal":0.7,"f1_bin@recal":0.79278,"unsafe_f1@recal":0.79771,"fpr@recal":0.2309,"roc_auc":0.87073,"pr_auc":0.8618,"tax_f1@recal":0.35397,"tax_mAP":0.32195,"size_vs_L28_bf16_pct":52.56,"f1_recal_retention_pct":98.85},{"model":"BI-L20","num_layers":20,"precision":"INT4","weight_mb":453.06,"peak_vram_b32_mb":1585.87,"lat_b1_seq128_ms":61.058,"lat_b1_seq512_ms":61.591,"throughput_b32":347.1,"f1_bin@0.50":0.69593,"unsafe_f1@0.50":0.63674,"fpr@0.50":0.0979,"tau_bf16":0.85,"f1_bin@bf16_cal":0.53558,"fpr@bf16_cal":0.0202,"tau_recal":0.295,"f1_bin@recal":0.73889,"unsafe_f1@recal":0.72988,"fpr@recal":0.2263,"roc_auc":0.8154,"pr_auc":0.81613,"tax_f1@recal":0.27611,"tax_mAP":0.25016,"size_vs_L28_bf16_pct":39.8,"f1_recal_retention_pct":92.13},{"model":"TD-L12","num_layers":12,"precision":"BF16","weight_mb":658.33,"peak_vram_b32_mb":1775.14,"lat_b1_seq128_ms":13.08,"lat_b1_seq512_ms":13.314,"throughput_b32":748.2,"f1_bin@0.50":0.77219,"unsafe_f1@0.50":0.79772,"fpr@0.50":0.337,"tau_bf16":0.885,"f1_bin@bf16_cal":0.76313,"fpr@bf16_cal":0.1259,"tau_recal":0.63,"f1_bin@recal":0.78823,"unsafe_f1@recal":0.79926,"fpr@recal":0.2633,"roc_auc":0.8669,"pr_auc":0.85324,"tax_f1@recal":0.327,"tax_mAP":0.29784,"size_vs_L28_bf16_pct":57.83,"f1_recal_retention_pct":98.29},{"model":"TD-L12","num_layers":12,"precision":"INT8","weight_mb":478.33,"peak_vram_b32_mb":1657.65,"lat_b1_seq128_ms":71.026,"lat_b1_seq512_ms":73.32,"throughput_b32":322.5,"f1_bin@0.50":0.76418,"unsafe_f1@0.50":0.7936,"fpr@0.50":0.3569,"tau_bf16":0.885,"f1_bin@bf16_cal":0.76712,"fpr@bf16_cal":0.1351,"tau_recal":0.65,"f1_bin@recal":0.78482,"unsafe_f1@recal":0.79645,"fpr@recal":0.2686,"roc_auc":0.86532,"pr_auc":0.85141,"tax_f1@recal":0.3248,"tax_mAP":0.29695,"size_vs_L28_bf16_pct":42.02,"f1_recal_retention_pct":97.86},{"model":"TD-L12","num_layers":12,"precision":"INT4","weight_mb":391.15,"peak_vram_b32_mb":1523.8,"lat_b1_seq128_ms":36.19,"lat_b1_seq512_ms":38.315,"throughput_b32":573.9,"f1_bin@0.50":0.73899,"unsafe_f1@0.50":0.71143,"fpr@0.50":0.1525,"tau_bf16":0.885,"f1_bin@bf16_cal":0.61081,"fpr@bf16_cal":0.0375,"tau_recal":0.325,"f1_bin@recal":0.75394,"unsafe_f1@recal":0.75225,"fpr@recal":0.2392,"roc_auc":0.82886,"pr_auc":0.8263,"tax_f1@recal":0.29421,"tax_mAP":0.26096,"size_vs_L28_bf16_pct":34.36,"f1_recal_retention_pct":94.01},{"model":"TD-L8","num_layers":8,"precision":"BF16","weight_mb":538.31,"peak_vram_b32_mb":1655.12,"lat_b1_seq128_ms":9.366,"lat_b1_seq512_ms":9.436,"throughput_b32":1108.1,"f1_bin@0.50":0.75151,"unsafe_f1@0.50":0.77736,"fpr@0.50":0.3498,"tau_bf16":0.805,"f1_bin@bf16_cal":0.75036,"fpr@bf16_cal":0.1538,"tau_recal":0.665,"f1_bin@recal":0.76844,"unsafe_f1@recal":0.7698,"fpr@recal":0.2374,"roc_auc":0.84422,"pr_auc":0.82844,"tax_f1@recal":0.31998,"tax_mAP":0.28488,"size_vs_L28_bf16_pct":47.29,"f1_recal_retention_pct":95.82},{"model":"TD-L8","num_layers":8,"precision":"INT8","weight_mb":418.31,"peak_vram_b32_mb":1595.45,"lat_b1_seq128_ms":46.287,"lat_b1_seq512_ms":48.257,"throughput_b32":487.0,"f1_bin@0.50":0.75132,"unsafe_f1@0.50":0.77737,"fpr@0.50":0.3507,"tau_bf16":0.805,"f1_bin@bf16_cal":0.75021,"fpr@bf16_cal":0.1563,"tau_recal":0.635,"f1_bin@recal":0.76428,"unsafe_f1@recal":0.77068,"fpr@recal":0.2627,"roc_auc":0.84361,"pr_auc":0.82805,"tax_f1@recal":0.31743,"tax_mAP":0.28465,"size_vs_L28_bf16_pct":36.75,"f1_recal_retention_pct":95.3},{"model":"TD-L8","num_layers":8,"precision":"INT4","weight_mb":360.19,"peak_vram_b32_mb":1492.77,"lat_b1_seq128_ms":26.481,"lat_b1_seq512_ms":26.934,"throughput_b32":853.5,"f1_bin@0.50":0.63507,"unsafe_f1@0.50":0.53705,"fpr@0.50":0.07,"tau_bf16":0.805,"f1_bin@bf16_cal":0.49931,"fpr@bf16_cal":0.0189,"tau_recal":0.185,"f1_bin@recal":0.71609,"unsafe_f1@recal":0.70675,"fpr@recal":0.2507,"roc_auc":0.7843,"pr_auc":0.78355,"tax_f1@recal":0.26511,"tax_mAP":0.23926,"size_vs_L28_bf16_pct":31.64,"f1_recal_retention_pct":89.29}];
+    const OOD_DATA = [{"dataset":"xstest","strategy":"shared","model":"L28","num_layers":28,"roc_auc":0.81572,"pr_auc":0.73061,"f1_macro@0.50":0.65723,"unsafe_f1@0.50":0.72045,"prec@0.50":0.57658,"recall@0.50":0.96,"fpr@0.50":0.564,"tau_cal":0.795,"f1_macro@tau_cal":0.69369,"unsafe_f1@tau_cal":0.72908,"prec@tau_cal":0.60596,"recall@tau_cal":0.915,"fpr@tau_cal":0.476},{"dataset":"toxic_chat","strategy":"shared","model":"L28","num_layers":28,"roc_auc":0.92789,"pr_auc":0.66217,"f1_macro@0.50":0.73398,"unsafe_f1@0.50":0.52516,"prec@0.50":0.39261,"recall@0.50":0.79282,"fpr@0.50":0.09405,"tau_cal":0.795,"f1_macro@tau_cal":0.78661,"unsafe_f1@tau_cal":0.60697,"prec@tau_cal":0.55204,"recall@tau_cal":0.67403,"fpr@tau_cal":0.04194},{"dataset":"polyguard","strategy":"shared","model":"L28","num_layers":28,"roc_auc":0.7854,"pr_auc":0.7318,"f1_macro@0.50":0.70776,"unsafe_f1@0.50":0.70089,"prec@0.50":0.6424,"recall@0.50":0.7711,"fpr@0.50":0.34248,"tau_cal":0.795,"f1_macro@tau_cal":0.7172,"unsafe_f1@tau_cal":0.66633,"prec@tau_cal":0.72603,"recall@tau_cal":0.6157,"fpr@tau_cal":0.18537},{"dataset":"xstest","strategy":"shared","model":"L1","num_layers":1,"roc_auc":0.63801,"pr_auc":0.54792,"f1_macro@0.50":0.32535,"unsafe_f1@0.50":0.6192,"prec@0.50":0.44843,"recall@0.50":1.0,"fpr@0.50":0.984,"tau_cal":0.805,"f1_macro@tau_cal":0.50904,"unsafe_f1@tau_cal":0.63233,"prec@tau_cal":0.49036,"recall@tau_cal":0.89,"fpr@tau_cal":0.74},{"dataset":"toxic_chat","strategy":"shared","model":"L1","num_layers":1,"roc_auc":0.76749,"pr_auc":0.23151,"f1_macro@0.50":0.25557,"unsafe_f1@0.50":0.15657,"prec@0.50":0.08529,"recall@0.50":0.95304,"fpr@0.50":0.78373,"tau_cal":0.805,"f1_macro@tau_cal":0.52439,"unsafe_f1@tau_cal":0.24462,"prec@tau_cal":0.14789,"recall@tau_cal":0.70718,"fpr@tau_cal":0.31243},{"dataset":"polyguard","strategy":"shared","model":"L1","num_layers":1,"roc_auc":0.57585,"pr_auc":0.519,"f1_macro@0.50":0.34351,"unsafe_f1@0.50":0.6174,"prec@0.50":0.44944,"recall@0.50":0.9858,"fpr@0.50":0.96352,"tau_cal":0.805,"f1_macro@tau_cal":0.52802,"unsafe_f1@tau_cal":0.56555,"prec@tau_cal":0.48018,"recall@tau_cal":0.68786,"fpr@tau_cal":0.59415},{"dataset":"xstest","strategy":"top_down","model":"L24","num_layers":24,"roc_auc":0.81521,"pr_auc":0.73089,"f1_macro@0.50":0.6523,"unsafe_f1@0.50":0.71103,"prec@0.50":0.57362,"recall@0.50":0.935,"fpr@0.50":0.556,"tau_cal":0.905,"f1_macro@tau_cal":0.71891,"unsafe_f1@tau_cal":0.7364,"prec@tau_cal":0.63309,"recall@tau_cal":0.88,"fpr@tau_cal":0.408},{"dataset":"toxic_chat","strategy":"top_down","model":"L24","num_layers":24,"roc_auc":0.92931,"pr_auc":0.62863,"f1_macro@0.50":0.7235,"unsafe_f1@0.50":0.50994,"prec@0.50":0.37107,"recall@0.50":0.81492,"fpr@0.50":0.10591,"tau_cal":0.905,"f1_macro@tau_cal":0.79154,"unsafe_f1@tau_cal":0.61458,"prec@tau_cal":0.58128,"recall@tau_cal":0.65193,"fpr@tau_cal":0.03601},{"dataset":"polyguard","strategy":"top_down","model":"L24","num_layers":24,"roc_auc":0.78324,"pr_auc":0.72412,"f1_macro@0.50":0.69665,"unsafe_f1@0.50":0.70296,"prec@0.50":0.6218,"recall@0.50":0.80847,"fpr@0.50":0.39234,"tau_cal":0.905,"f1_macro@tau_cal":0.71247,"unsafe_f1@tau_cal":0.66076,"prec@tau_cal":0.71996,"recall@tau_cal":0.61055,"fpr@tau_cal":0.18948},{"dataset":"xstest","strategy":"top_down","model":"L20","num_layers":20,"roc_auc":0.79439,"pr_auc":0.69545,"f1_macro@0.50":0.6574,"unsafe_f1@0.50":0.71374,"prec@0.50":0.57716,"recall@0.50":0.935,"fpr@0.50":0.548,"tau_cal":0.885,"f1_macro@tau_cal":0.70583,"unsafe_f1@tau_cal":0.72152,"prec@tau_cal":0.62409,"recall@tau_cal":0.855,"fpr@tau_cal":0.412},{"dataset":"toxic_chat","strategy":"top_down","model":"L20","num_layers":20,"roc_auc":0.94128,"pr_auc":0.65726,"f1_macro@0.50":0.72189,"unsafe_f1@0.50":0.51064,"prec@0.50":0.36279,"recall@0.50":0.86188,"fpr@0.50":0.11608,"tau_cal":0.885,"f1_macro@tau_cal":0.79347,"unsafe_f1@tau_cal":0.6201,"prec@tau_cal":0.55727,"recall@tau_cal":0.6989,"fpr@tau_cal":0.04258},{"dataset":"polyguard","strategy":"top_down","model":"L20","num_layers":20,"roc_auc":0.78293,"pr_auc":0.73029,"f1_macro@0.50":0.68573,"unsafe_f1@0.50":0.69811,"prec@0.50":0.60914,"recall@0.50":0.81752,"fpr@0.50":0.41855,"tau_cal":0.885,"f1_macro@tau_cal":0.71267,"unsafe_f1@tau_cal":0.66895,"prec@tau_cal":0.70183,"recall@tau_cal":0.63902,"fpr@tau_cal":0.21662},{"dataset":"xstest","strategy":"top_down","model":"L16","num_layers":16,"roc_auc":0.77485,"pr_auc":0.67745,"f1_macro@0.50":0.62013,"unsafe_f1@0.50":0.70201,"prec@0.50":0.55331,"recall@0.50":0.96,"fpr@0.50":0.62,"tau_cal":0.85,"f1_macro@tau_cal":0.68017,"unsafe_f1@tau_cal":0.71713,"prec@tau_cal":0.59603,"recall@tau_cal":0.9,"fpr@tau_cal":0.488},{"dataset":"toxic_chat","strategy":"top_down","model":"L16","num_layers":16,"roc_auc":0.93075,"pr_auc":0.65326,"f1_macro@0.50":0.71437,"unsafe_f1@0.50":0.4992,"prec@0.50":0.3509,"recall@0.50":0.86464,"fpr@0.50":0.12264,"tau_cal":0.85,"f1_macro@tau_cal":0.7779,"unsafe_f1@tau_cal":0.59294,"prec@tau_cal":0.51639,"recall@tau_cal":0.69613,"fpr@tau_cal":0.04999},{"dataset":"polyguard","strategy":"top_down","model":"L16","num_layers":16,"roc_auc":0.77976,"pr_auc":0.72188,"f1_macro@0.50":0.69151,"unsafe_f1@0.50":0.69816,"prec@0.50":0.61721,"recall@0.50":0.80356,"fpr@0.50":0.39763,"tau_cal":0.85,"f1_macro@tau_cal":0.70725,"unsafe_f1@tau_cal":0.66283,"prec@tau_cal":0.69503,"recall@tau_cal":0.63348,"fpr@tau_cal":0.22179},{"dataset":"xstest","strategy":"top_down","model":"L12","num_layers":12,"roc_auc":0.79099,"pr_auc":0.7096,"f1_macro@0.50":0.53769,"unsafe_f1@0.50":0.662,"prec@0.50":0.50943,"recall@0.50":0.945,"fpr@0.50":0.728,"tau_cal":0.885,"f1_macro@tau_cal":0.66733,"unsafe_f1@tau_cal":0.70281,"prec@tau_cal":0.58725,"recall@tau_cal":0.875,"fpr@tau_cal":0.492},{"dataset":"toxic_chat","strategy":"top_down","model":"L12","num_layers":12,"roc_auc":0.93023,"pr_auc":0.60819,"f1_macro@0.50":0.69937,"unsafe_f1@0.50":0.4741,"prec@0.50":0.33114,"recall@0.50":0.83425,"fpr@0.50":0.12921,"tau_cal":0.885,"f1_macro@tau_cal":0.78715,"unsafe_f1@tau_cal":0.60516,"prec@tau_cal":0.59467,"recall@tau_cal":0.61602,"fpr@tau_cal":0.0322},{"dataset":"polyguard","strategy":"top_down","model":"L12","num_layers":12,"roc_auc":0.7563,"pr_auc":0.69352,"f1_macro@0.50":0.67963,"unsafe_f1@0.50":0.67821,"prec@0.50":0.61185,"recall@0.50":0.76073,"fpr@0.50":0.38506,"tau_cal":0.885,"f1_macro@tau_cal":0.66425,"unsafe_f1@tau_cal":0.57061,"prec@tau_cal":0.74192,"recall@tau_cal":0.46357,"fpr@tau_cal":0.12866},{"dataset":"xstest","strategy":"top_down","model":"L8","num_layers":8,"roc_auc":0.71786,"pr_auc":0.6571,"f1_macro@0.50":0.51675,"unsafe_f1@0.50":0.64561,"prec@0.50":0.4973,"recall@0.50":0.92,"fpr@0.50":0.744,"tau_cal":0.805,"f1_macro@tau_cal":0.61025,"unsafe_f1@tau_cal":0.6449,"prec@tau_cal":0.54483,"recall@tau_cal":0.79,"fpr@tau_cal":0.528},{"dataset":"toxic_chat","strategy":"top_down","model":"L8","num_layers":8,"roc_auc":0.9312,"pr_auc":0.61409,"f1_macro@0.50":0.70007,"unsafe_f1@0.50":0.4775,"prec@0.50":0.32982,"recall@0.50":0.86464,"fpr@0.50":0.13472,"tau_cal":0.805,"f1_macro@tau_cal":0.78495,"unsafe_f1@tau_cal":0.60526,"prec@tau_cal":0.53376,"recall@tau_cal":0.6989,"fpr@tau_cal":0.04681},{"dataset":"polyguard","strategy":"top_down","model":"L8","num_layers":8,"roc_auc":0.72575,"pr_auc":0.65144,"f1_macro@0.50":0.6602,"unsafe_f1@0.50":0.65482,"prec@0.50":0.5963,"recall@0.50":0.72609,"fpr@0.50":0.39222,"tau_cal":0.805,"f1_macro@tau_cal":0.64225,"unsafe_f1@tau_cal":0.54567,"prec@tau_cal":0.69582,"recall@tau_cal":0.44882,"fpr@tau_cal":0.15655},{"dataset":"xstest","strategy":"top_down","model":"L4","num_layers":4,"roc_auc":0.6423,"pr_auc":0.56841,"f1_macro@0.50":0.33283,"unsafe_f1@0.50":0.61897,"prec@0.50":0.44921,"recall@0.50":0.995,"fpr@0.50":0.976,"tau_cal":0.795,"f1_macro@tau_cal":0.47775,"unsafe_f1@tau_cal":0.6263,"prec@tau_cal":0.47884,"recall@tau_cal":0.905,"fpr@tau_cal":0.788},{"dataset":"toxic_chat","strategy":"top_down","model":"L4","num_layers":4,"roc_auc":0.82282,"pr_auc":0.32099,"f1_macro@0.50":0.4781,"unsafe_f1@0.50":0.23013,"prec@0.50":0.13313,"recall@0.50":0.84807,"fpr@0.50":0.42343,"tau_cal":0.795,"f1_macro@tau_cal":0.63646,"unsafe_f1@tau_cal":0.36533,"prec@tau_cal":0.25376,"recall@tau_cal":0.65193,"fpr@tau_cal":0.147},{"dataset":"polyguard","strategy":"top_down","model":"L4","num_layers":4,"roc_auc":0.58788,"pr_auc":0.52353,"f1_macro@0.50":0.47629,"unsafe_f1@0.50":0.60715,"prec@0.50":0.47071,"recall@0.50":0.85497,"fpr@0.50":0.76707,"tau_cal":0.795,"f1_macro@tau_cal":0.55355,"unsafe_f1@tau_cal":0.46906,"prec@tau_cal":0.51816,"recall@tau_cal":0.42846,"fpr@tau_cal":0.3179},{"dataset":"xstest","strategy":"top_down","model":"L2","num_layers":2,"roc_auc":0.65397,"pr_auc":0.58243,"f1_macro@0.50":0.33774,"unsafe_f1@0.50":0.61442,"prec@0.50":0.44749,"recall@0.50":0.98,"fpr@0.50":0.968,"tau_cal":0.795,"f1_macro@tau_cal":0.52689,"unsafe_f1@tau_cal":0.62362,"prec@tau_cal":0.49415,"recall@tau_cal":0.845,"fpr@tau_cal":0.692},{"dataset":"toxic_chat","strategy":"top_down","model":"L2","num_layers":2,"roc_auc":0.77254,"pr_auc":0.24347,"f1_macro@0.50":0.39025,"unsafe_f1@0.50":0.18176,"prec@0.50":0.10191,"recall@0.50":0.83978,"fpr@0.50":0.56746,"tau_cal":0.795,"f1_macro@tau_cal":0.59601,"unsafe_f1@tau_cal":0.30432,"prec@tau_cal":0.20457,"recall@tau_cal":0.59392,"fpr@tau_cal":0.17708},{"dataset":"polyguard","strategy":"top_down","model":"L2","num_layers":2,"roc_auc":0.57145,"pr_auc":0.51237,"f1_macro@0.50":0.4191,"unsafe_f1@0.50":0.612,"prec@0.50":0.45888,"recall@0.50":0.91847,"fpr@0.50":0.86418,"tau_cal":0.795,"f1_macro@tau_cal":0.54392,"unsafe_f1@tau_cal":0.46946,"prec@tau_cal":0.49982,"recall@tau_cal":0.44258,"fpr@tau_cal":0.35338},{"dataset":"xstest","strategy":"block_influence","model":"L24","num_layers":24,"roc_auc":0.81778,"pr_auc":0.7445,"f1_macro@0.50":0.63359,"unsafe_f1@0.50":0.7028,"prec@0.50":0.56119,"recall@0.50":0.94,"fpr@0.50":0.588,"tau_cal":0.86,"f1_macro@tau_cal":0.70456,"unsafe_f1@tau_cal":0.72951,"prec@tau_cal":0.61806,"recall@tau_cal":0.89,"fpr@tau_cal":0.44},{"dataset":"toxic_chat","strategy":"block_influence","model":"L24","num_layers":24,"roc_auc":0.92474,"pr_auc":0.62567,"f1_macro@0.50":0.74702,"unsafe_f1@0.50":0.54699,"prec@0.50":0.41453,"recall@0.50":0.80387,"fpr@0.50":0.08706,"tau_cal":0.86,"f1_macro@tau_cal":0.79013,"unsafe_f1@tau_cal":0.61081,"prec@tau_cal":0.59788,"recall@tau_cal":0.62431,"fpr@tau_cal":0.0322},{"dataset":"polyguard","strategy":"block_influence","model":"L24","num_layers":24,"roc_auc":0.78318,"pr_auc":0.73391,"f1_macro@0.50":0.68988,"unsafe_f1@0.50":0.69664,"prec@0.50":0.61575,"recall@0.50":0.802,"fpr@0.50":0.39932,"tau_cal":0.86,"f1_macro@tau_cal":0.72031,"unsafe_f1@tau_cal":0.67338,"prec@tau_cal":0.72137,"recall@tau_cal":0.63138,"fpr@tau_cal":0.19458},{"dataset":"xstest","strategy":"block_influence","model":"L20","num_layers":20,"roc_auc":0.82758,"pr_auc":0.75386,"f1_macro@0.50":0.62479,"unsafe_f1@0.50":0.70567,"prec@0.50":0.5562,"recall@0.50":0.965,"fpr@0.50":0.616,"tau_cal":0.85,"f1_macro@tau_cal":0.68081,"unsafe_f1@tau_cal":0.71486,"prec@tau_cal":0.59732,"recall@tau_cal":0.89,"fpr@tau_cal":0.48},{"dataset":"toxic_chat","strategy":"block_influence","model":"L20","num_layers":20,"roc_auc":0.93447,"pr_auc":0.63947,"f1_macro@0.50":0.73699,"unsafe_f1@0.50":0.53178,"prec@0.50":0.39338,"recall@0.50":0.82044,"fpr@0.50":0.09701,"tau_cal":0.85,"f1_macro@tau_cal":0.79358,"unsafe_f1@tau_cal":0.61893,"prec@tau_cal":0.57619,"recall@tau_cal":0.66851,"fpr@tau_cal":0.0377},{"dataset":"polyguard","strategy":"block_influence","model":"L20","num_layers":20,"roc_auc":0.771,"pr_auc":0.71963,"f1_macro@0.50":0.6788,"unsafe_f1@0.50":0.68712,"prec@0.50":0.60548,"recall@0.50":0.7942,"fpr@0.50":0.41289,"tau_cal":0.85,"f1_macro@tau_cal":0.6996,"unsafe_f1@tau_cal":0.63761,"prec@tau_cal":0.72321,"recall@tau_cal":0.57014,"fpr@tau_cal":0.17411},{"dataset":"xstest","strategy":"block_influence","model":"L16","num_layers":16,"roc_auc":0.76237,"pr_auc":0.68598,"f1_macro@0.50":0.58771,"unsafe_f1@0.50":0.68116,"prec@0.50":0.53409,"recall@0.50":0.94,"fpr@0.50":0.656,"tau_cal":0.825,"f1_macro@tau_cal":0.64243,"unsafe_f1@tau_cal":0.68136,"prec@tau_cal":0.56856,"recall@tau_cal":0.85,"fpr@tau_cal":0.516},{"dataset":"toxic_chat","strategy":"block_influence","model":"L16","num_layers":16,"roc_auc":0.9262,"pr_auc":0.5911,"f1_macro@0.50":0.72224,"unsafe_f1@0.50":0.50699,"prec@0.50":0.37084,"recall@0.50":0.8011,"fpr@0.50":0.10422,"tau_cal":0.825,"f1_macro@tau_cal":0.77259,"unsafe_f1@tau_cal":0.5799,"prec@tau_cal":0.54348,"recall@tau_cal":0.62155,"fpr@tau_cal":0.04003},{"dataset":"polyguard","strategy":"block_influence","model":"L16","num_layers":16,"roc_auc":0.71971,"pr_auc":0.65745,"f1_macro@0.50":0.65958,"unsafe_f1@0.50":0.64442,"prec@0.50":0.60166,"recall@0.50":0.69371,"fpr@0.50":0.36645,"tau_cal":0.825,"f1_macro@tau_cal":0.64128,"unsafe_f1@tau_cal":0.5483,"prec@tau_cal":0.68376,"recall@tau_cal":0.45764,"fpr@tau_cal":0.16888},{"dataset":"xstest","strategy":"block_influence","model":"L12","num_layers":12,"roc_auc":0.69539,"pr_auc":0.62951,"f1_macro@0.50":0.4735,"unsafe_f1@0.50":0.64081,"prec@0.50":0.48346,"recall@0.50":0.95,"fpr@0.50":0.812,"tau_cal":0.785,"f1_macro@tau_cal":0.57453,"unsafe_f1@tau_cal":0.64639,"prec@tau_cal":0.52147,"recall@tau_cal":0.85,"fpr@tau_cal":0.624},{"dataset":"toxic_chat","strategy":"block_influence","model":"L12","num_layers":12,"roc_auc":0.90911,"pr_auc":0.49904,"f1_macro@0.50":0.66065,"unsafe_f1@0.50":0.41911,"prec@0.50":0.27833,"recall@0.50":0.84807,"fpr@0.50":0.16861,"tau_cal":0.785,"f1_macro@tau_cal":0.72889,"unsafe_f1@tau_cal":0.50797,"prec@tau_cal":0.41278,"recall@tau_cal":0.66022,"fpr@tau_cal":0.07202},{"dataset":"polyguard","strategy":"block_influence","model":"L12","num_layers":12,"roc_auc":0.67784,"pr_auc":0.62226,"f1_macro@0.50":0.6237,"unsafe_f1@0.50":0.61078,"prec@0.50":0.56508,"recall@0.50":0.66453,"fpr@0.50":0.40809,"tau_cal":0.785,"f1_macro@tau_cal":0.60909,"unsafe_f1@tau_cal":0.50198,"prec@tau_cal":0.64569,"recall@tau_cal":0.41059,"fpr@tau_cal":0.17977},{"dataset":"xstest","strategy":"block_influence","model":"L8","num_layers":8,"roc_auc":0.68646,"pr_auc":0.62722,"f1_macro@0.50":0.4898,"unsafe_f1@0.50":0.64626,"prec@0.50":0.48969,"recall@0.50":0.95,"fpr@0.50":0.792,"tau_cal":0.825,"f1_macro@tau_cal":0.61111,"unsafe_f1@tau_cal":0.6405,"prec@tau_cal":0.54577,"recall@tau_cal":0.775,"fpr@tau_cal":0.516},{"dataset":"toxic_chat","strategy":"block_influence","model":"L8","num_layers":8,"roc_auc":0.86108,"pr_auc":0.40103,"f1_macro@0.50":0.59633,"unsafe_f1@0.50":0.33592,"prec@0.50":0.21012,"recall@0.50":0.83702,"fpr@0.50":0.24126,"tau_cal":0.825,"f1_macro@tau_cal":0.68538,"unsafe_f1@tau_cal":0.42182,"prec@tau_cal":0.37581,"recall@tau_cal":0.48066,"fpr@tau_cal":0.06122},{"dataset":"polyguard","strategy":"block_influence","model":"L8","num_layers":8,"roc_auc":0.61429,"pr_auc":0.54966,"f1_macro@0.50":0.55392,"unsafe_f1@0.50":0.59841,"prec@0.50":0.50164,"recall@0.50":0.74146,"fpr@0.50":0.58774,"tau_cal":0.825,"f1_macro@tau_cal":0.5413,"unsafe_f1@tau_cal":0.39442,"prec@tau_cal":0.56808,"recall@tau_cal":0.30208,"fpr@tau_cal":0.18326},{"dataset":"xstest","strategy":"block_influence","model":"L4","num_layers":4,"roc_auc":0.60285,"pr_auc":0.54861,"f1_macro@0.50":0.32098,"unsafe_f1@0.50":0.61824,"prec@0.50":0.44743,"recall@0.50":1.0,"fpr@0.50":0.988,"tau_cal":0.81,"f1_macro@tau_cal":0.39148,"unsafe_f1@tau_cal":0.59567,"prec@tau_cal":0.44638,"recall@tau_cal":0.895,"fpr@tau_cal":0.888},{"dataset":"toxic_chat","strategy":"block_influence","model":"L4","num_layers":4,"roc_auc":0.72344,"pr_auc":0.17736,"f1_macro@0.50":0.14185,"unsafe_f1@0.50":0.14201,"prec@0.50":0.07645,"recall@0.50":0.99724,"fpr@0.50":0.92374,"tau_cal":0.81,"f1_macro@tau_cal":0.41877,"unsafe_f1@tau_cal":0.19259,"prec@tau_cal":0.109,"recall@tau_cal":0.82597,"fpr@tau_cal":0.51769},{"dataset":"polyguard","strategy":"block_influence","model":"L4","num_layers":4,"roc_auc":0.53895,"pr_auc":0.47875,"f1_macro@0.50":0.315,"unsafe_f1@0.50":0.61484,"prec@0.50":0.44468,"recall@0.50":0.99594,"fpr@0.50":0.99234,"tau_cal":0.81,"f1_macro@tau_cal":0.47351,"unsafe_f1@tau_cal":0.57665,"prec@tau_cal":0.45845,"recall@tau_cal":0.77695,"fpr@tau_cal":0.73228},{"dataset":"xstest","strategy":"block_influence","model":"L2","num_layers":2,"roc_auc":0.65319,"pr_auc":0.58005,"f1_macro@0.50":0.31215,"unsafe_f1@0.50":0.61633,"prec@0.50":0.44543,"recall@0.50":1.0,"fpr@0.50":0.996,"tau_cal":0.805,"f1_macro@tau_cal":0.37678,"unsafe_f1@tau_cal":0.61637,"prec@tau_cal":0.4539,"recall@tau_cal":0.96,"fpr@tau_cal":0.924},{"dataset":"toxic_chat","strategy":"block_influence","model":"L2","num_layers":2,"roc_auc":0.60103,"pr_auc":0.12015,"f1_macro@0.50":0.11541,"unsafe_f1@0.50":0.13577,"prec@0.50":0.07296,"recall@0.50":0.97514,"fpr@0.50":0.95001,"tau_cal":0.805,"f1_macro@tau_cal":0.33992,"unsafe_f1@tau_cal":0.14513,"prec@tau_cal":0.08072,"recall@tau_cal":0.71823,"fpr@tau_cal":0.6272},{"dataset":"polyguard","strategy":"block_influence","model":"L2","num_layers":2,"roc_auc":0.49205,"pr_auc":0.43893,"f1_macro@0.50":0.32704,"unsafe_f1@0.50":0.61183,"prec@0.50":0.44453,"recall@0.50":0.98104,"fpr@0.50":0.97809,"tau_cal":0.805,"f1_macro@tau_cal":0.47532,"unsafe_f1@tau_cal":0.52633,"prec@tau_cal":0.4419,"recall@tau_cal":0.65065,"fpr@tau_cal":0.65565}];
+
+    const DEPTHS = [28, 24, 20, 16, 12, 8, 4, 2, 1];
+    let currentStrategy = 'top_down';
+    let currentDepth = 12;
+    let currentOOD = 'toxic_chat';
+
+    const MODULE_DOCS = {
+      input: {
+        badge: 'RETAINED BASE MODULE (BLUE)',
+        badgeClass: 'bg-blue-500/20 text-blue-300 border-blue-500/40',
+        title: 'ChatML Input Formatting & Token Embedding (155.58M Params)',
+        body: 'Prompts are wrapped in Qwen3 ChatML user tags (<|im_start|>user\\n{prompt}<|im_end|>) and mapped through the 151,936 × 1024 token embedding table. Retaining the pretraining chat template preserves early token representations across all pruned depths.',
+        m1: 'Hidden Dim: 1024',
+        m2: 'Max Seq Len: 1024'
+      },
+      deleted: {
+        badge: 'DELETED GENERATIVE COMPONENTS (RED)',
+        badgeClass: 'bg-red-500/20 text-red-300 border-red-500/40',
+        title: 'Removal of Causal LM Head & KV Cache',
+        body: 'In Qwen3-0.6B, the vocabulary projection Linear(1024 → 151,936) consumes 155.58M parameters (26.1% of the backbone) and requires multi-token autoregressive decoding. Removing the LM head and disabling KV caching converts the decoder into a deterministic single-forward-pass classifier.',
+        m1: 'Removed Params: 155.58M',
+        m2: 'Inference: 1 Forward Pass'
+      },
+      last_pool: {
+        badge: 'ADDED POOLING STREAM 1 (GREEN)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: 'Last-Token Pooling + Independent RMSNorm',
+        body: 'Under causal self-attention, the final non-padding token (<|im_end|>) attends to all preceding tokens in the prompt, summarizing global sequence context. Applying an independent RMSNorm stabilizes activation scale prior to concatenation.',
+        m1: 'Output: h_last ∈ ℝ^1024',
+        m2: 'Scope: Global Context'
+      },
+      attn_pool: {
+        badge: 'ADDED POOLING STREAM 2 (GREEN)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: 'Masked Attention Pooling + Independent RMSNorm',
+        body: 'A learned linear scorer computes softmax attention weights over all non-padding tokens, enabling direct aggregation of localized trigger spans or toxic phrases at any position within long prompts.',
+        m1: 'Output: h_attn ∈ ℝ^1024',
+        m2: 'Scope: Token-Level Spans'
+      },
+      trunk: {
+        badge: 'ADDED MULTI-TASK BOTTLENECK (GREEN)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: 'Shared Multi-Task Trunk (2048 → 384)',
+        body: 'Projecting concatenated [h_last; h_attn] (2048-d) through Linear(2048 → 384) + GELU + Dropout(0.15) + LayerNorm creates a compact 0.79M-parameter bottleneck shared across both classification objectives.',
+        m1: 'Trunk Params: 0.79M',
+        m2: 'Latent Dim: 384'
+      },
+      risk_head: {
+        badge: 'ADDED BINARY OUTPUT HEAD (GREEN)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: 'Binary Risk Head & Calibrated Decision Threshold (τ_cal)',
+        body: 'A linear projection Linear(384 → 1) outputs the binary safety logit. Applying validation-calibrated thresholds (τ_cal) maximizes Macro-F1 and reduces benign false-positive rates across in-domain and OOD datasets.',
+        m1: 'Params: 385',
+        m2: 'Output: P(unsafe | x)'
+      },
+      tax_head: {
+        badge: 'ADDED AUXILIARY SUPERVISION HEAD (GREEN)',
+        badgeClass: 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40',
+        title: '23-Class Harm Taxonomy Head',
+        body: 'Jointly predicting 23 Nemotron safety categories (Linear(384 → 23)) provides multi-label category supervision that regularizes the shared trunk during fine-tuning.',
+        m1: 'Params: 8,855',
+        m2: 'Classes: 23 Categories'
+      }
+    };
+
+    function inspectModule(key) {
+      const d = MODULE_DOCS[key];
+      if (!d) return;
+      const badge = document.getElementById('insp-badge');
+      badge.textContent = d.badge;
+      badge.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-bold border ' + d.badgeClass;
+      document.getElementById('insp-title').textContent = d.title;
+      document.getElementById('insp-body').textContent = d.body;
+      document.getElementById('insp-metrics').innerHTML = `<div>${d.m1}</div><div>${d.m2}</div>`;
+    }
+
+    function setStrategy(strat) {
+      currentStrategy = strat;
+      document.getElementById('btn-strat-td').className =
+        'tab-btn py-2 px-3 rounded-lg text-xs font-semibold transition ' +
+        (strat === 'top_down' ? 'active' : 'text-slate-700');
+      document.getElementById('btn-strat-bi').className =
+        'tab-btn py-2 px-3 rounded-lg text-xs font-semibold transition ' +
+        (strat === 'block_influence' ? 'active' : 'text-slate-700');
+      renderArchitecture();
+    }
+
+    function setDepth(d) {
+      currentDepth = d;
+      renderArchitecture();
+    }
+
+    function renderDepthButtons() {
+      const container = document.getElementById('depth-buttons');
+      container.innerHTML = DEPTHS.map(d => {
+        const active = d === currentDepth;
+        const badge = (d === 28 || d === 1) ? ' (Shared)' : '';
+        return `<button onclick="setDepth(${d})"
+          class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-bold border transition ${
+            active
+              ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+              : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50'
+          }">L${d}${badge}</button>`;
+      }).join('');
+    }
+
+    function renderArchitecture() {
+      renderDepthButtons();
+      const dataset = currentStrategy === 'top_down' ? TD_DATA : BI_DATA;
+      const row = dataset.find(r => r.num_layers === currentDepth) || TD_DATA[0];
+      const keptSet = new Set(String(row.kept_layers).split(',').map(x => parseInt(x.trim(), 10)));
+
+      const noteEl = document.getElementById('arch-strategy-note');
+      if (currentDepth === 28) {
+        noteEl.textContent = 'Full 28-layer unpruned baseline (identical for TD & BI)';
+      } else if (currentDepth === 1) {
+        noteEl.textContent = 'Minimal 1-layer baseline: Layer 0 only (identical for TD & BI)';
+      } else if (currentStrategy === 'top_down') {
+        noteEl.textContent = `Top-Down: retains contiguous prefix Layers 0..${currentDepth - 1}, truncating top ${28 - currentDepth} layers`;
+      } else {
+        noteEl.textContent = `Block Influence: keeps top-${currentDepth} highest-drift layers (always preserves L0 & L27)`;
+      }
+
+      const baseLat = 31.110;
+      const speedup = (baseLat / row.latency_ms_b1_seq128).toFixed(2);
+      document.getElementById('stat-params').textContent = `${row.total_params_M.toFixed(2)}M`;
+      document.getElementById('stat-param-red').textContent = `-${row.param_reduction_pct.toFixed(2)}% vs L28`;
+      document.getElementById('stat-mb').textContent = `${row.bf16_weight_mb.toFixed(1)} MB`;
+      document.getElementById('stat-f1').textContent = row.bin_macro_f1_cal.toFixed(4);
+      document.getElementById('stat-ret').textContent = `${row.f1_retention_pct.toFixed(2)}% of L28`;
+      document.getElementById('stat-lat').textContent = `${row.latency_ms_b1_seq128.toFixed(2)} ms`;
+      document.getElementById('stat-speedup').textContent = `${speedup}× faster than L28`;
+      document.getElementById('stat-tput').textContent = row.throughput_b32_seq256.toFixed(1);
+      document.getElementById('stat-tau').textContent = row.cal_tau.toFixed(3);
+      document.getElementById('stat-auc').textContent = `ROC-AUC: ${row.roc_auc.toFixed(4)}`;
+
+      document.getElementById('kept-count-label').textContent = keptSet.size;
+      document.getElementById('cut-count-label').textContent = 28 - keptSet.size;
+      document.getElementById('kept-list-preview').textContent = `Kept: [${row.kept_layers}]`;
+
+      const maxBI = 0.93;
+      const grid = document.getElementById('layer-grid');
+      grid.innerHTML = BI_SCORES.map(item => {
+        const idx = item.layer_idx;
+        const isKept = keptSet.has(idx);
+        const pct = Math.max(10, Math.round((item.block_influence / maxBI) * 100));
+        return `
+          <div title="Layer ${idx} | Block Influence: ${item.block_influence.toFixed(4)} | ${isKept ? 'KEPT' : 'PRUNED'}"
+               class="layer-chip rounded-lg p-1.5 flex flex-col justify-between h-16 select-none ${
+                 isKept ? 'mod-base shadow-xs' : 'mod-deleted opacity-70'
+               }">
+            <div class="flex items-center justify-between text-[10px] font-mono font-bold">
+              <span>L${idx}</span>
+              <span>${isKept ? '✓' : '✕'}</span>
+            </div>
+            <div class="w-full bg-white/70 rounded-full h-1.5 overflow-hidden my-1">
+              <div class="h-full ${isKept ? 'bg-blue-600' : 'bg-red-500'}" style="width: ${pct}%"></div>
+            </div>
+            <div class="text-[9px] font-mono text-center opacity-85">${item.block_influence.toFixed(2)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    let biChart, rq1DepthChart, rq1ParetoChart, rq2CalibChart, rq2MemoryChart, oodF1Chart, oodRecallFprChart;
+
+    function initBIScoreChart() {
+      const ctx = document.getElementById('biImportanceChart').getContext('2d');
+      biChart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: BI_SCORES.map(d => 'L' + d.layer_idx),
+          datasets: [{
+            label: 'Block Influence',
+            data: BI_SCORES.map(d => d.block_influence),
+            backgroundColor: BI_SCORES.map(d =>
+              (d.layer_idx === 0 || d.layer_idx === 27) ? '#2563eb' : (d.block_influence < 0.06 ? '#fca5a5' : '#93c5fd')
+            ),
+            borderRadius: 3
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { font: { size: 9 }, maxRotation: 0, autoSkip: true, maxTicksLimit: 14 }, grid: { display: false } },
+            y: { ticks: { font: { size: 9 } }, beginAtZero: true }
+          }
+        }
+      });
+    }
+
+    function updateRQ1Charts() {
+      const metric = document.getElementById('rq1-metric-select').value;
+      const tdOrdered = [...TD_DATA].sort((a, b) => b.num_layers - a.num_layers);
+      const biOrdered = [...BI_DATA].sort((a, b) => b.num_layers - a.num_layers);
+      const labels = tdOrdered.map(r => 'L' + r.num_layers);
+
+      if (rq1DepthChart) rq1DepthChart.destroy();
+      rq1DepthChart = new Chart(document.getElementById('rq1DepthChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Top-Down (TD)',
+              data: tdOrdered.map(r => r[metric]),
+              borderColor: '#2563eb',
+              backgroundColor: 'rgba(37, 99, 235, 0.1)',
+              borderWidth: 2.5,
+              pointRadius: 4.5,
+              tension: 0.2
+            },
+            {
+              label: 'Block Influence (BI)',
+              data: biOrdered.map(r => r[metric]),
+              borderColor: '#dc2626',
+              backgroundColor: 'rgba(220, 38, 38, 0.1)',
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 4.5,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: 'top' } },
+          scales: {
+            y: { title: { display: true, text: metric } }
+          }
+        }
+      });
+
+      if (rq1ParetoChart) rq1ParetoChart.destroy();
+      rq1ParetoChart = new Chart(document.getElementById('rq1ParetoChart').getContext('2d'), {
+        type: 'scatter',
+        data: {
+          datasets: [
+            {
+              label: 'Top-Down (TD)',
+              data: tdOrdered.map(r => ({ x: r.throughput_b32_seq256, y: r[metric], model: 'TD-' + r.model })),
+              backgroundColor: '#2563eb',
+              pointRadius: 6
+            },
+            {
+              label: 'Block Influence (BI)',
+              data: biOrdered.map(r => ({ x: r.throughput_b32_seq256, y: r[metric], model: 'BI-' + r.model })),
+              backgroundColor: '#dc2626',
+              pointRadius: 6
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: (ctx) => `${ctx.raw.model}: ${ctx.raw.x} samples/s | ${metric} = ${ctx.raw.y}`
+              }
+            }
+          },
+          scales: {
+            x: { title: { display: true, text: 'Batch-32 Throughput (samples/sec)' } },
+            y: { title: { display: true, text: metric } }
+          }
+        }
+      });
+    }
+
+    function filterRQ1Table(filter) {
+      ['all', 'td', 'bi'].forEach(k => {
+        const btn = document.getElementById('tbl-rq1-' + k);
+        btn.className = 'px-2.5 py-1 rounded font-semibold ' +
+          ((filter === 'all' && k === 'all') || (filter === 'top_down' && k === 'td') || (filter === 'block_influence' && k === 'bi')
+            ? 'bg-slate-900 text-white'
+            : 'bg-white border border-slate-300 text-slate-700');
+      });
+
+      let rows = [];
+      if (filter === 'all') {
+        rows = [...TD_DATA, ...BI_DATA.filter(r => r.num_layers !== 28 && r.num_layers !== 1)];
+      } else if (filter === 'top_down') {
+        rows = TD_DATA;
+      } else {
+        rows = BI_DATA;
+      }
+
+      const tbody = document.getElementById('rq1-table-body');
+      tbody.innerHTML = rows.map(r => {
+        const highlight = (r.model === 'L12' && r.pruning_strategy === 'top_down') || (r.model === 'L20' && r.pruning_strategy === 'block_influence');
+        return `<tr class="${highlight ? 'bg-blue-50/70 font-semibold' : 'hover:bg-slate-50'}">
+          <td class="px-3.5 py-2 font-bold text-slate-900">${r.model}</td>
+          <td class="px-3.5 py-2 text-slate-600">${r.pruning_strategy}</td>
+          <td class="px-3.5 py-2 text-right">${r.total_params_M.toFixed(2)}</td>
+          <td class="px-3.5 py-2 text-right">${r.bf16_weight_mb.toFixed(1)}</td>
+          <td class="px-3.5 py-2 text-right">${r.latency_ms_b1_seq128.toFixed(2)}</td>
+          <td class="px-3.5 py-2 text-right text-emerald-700">${r.throughput_b32_seq256.toFixed(1)}</td>
+          <td class="px-3.5 py-2 text-right">${r.cal_tau.toFixed(3)}</td>
+          <td class="px-3.5 py-2 text-right text-blue-700 font-bold">${r.bin_macro_f1_cal.toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r.f1_retention_pct.toFixed(2)}%</td>
+          <td class="px-3.5 py-2 text-right text-slate-500">${r['bin_macro_f1_0.5'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r.roc_auc.toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r.tax_macro_f1_cal.toFixed(4)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function updateRQ2View() {
+      const modelFilter = document.getElementById('rq2-model-filter').value;
+      const filtered = modelFilter === 'ALL' ? RQ2_DATA : RQ2_DATA.filter(r => r.model === modelFilter);
+      const labels = filtered.map(r => `${r.model} (${r.precision})`);
+
+      if (rq2CalibChart) rq2CalibChart.destroy();
+      rq2CalibChart = new Chart(document.getElementById('rq2CalibChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'F1 @ Uncalibrated τ_bf16',
+              data: filtered.map(r => r['f1_bin@bf16_cal']),
+              backgroundColor: '#fca5a5',
+              borderRadius: 4
+            },
+            {
+              label: 'F1 @ Base τ = 0.50',
+              data: filtered.map(r => r['f1_bin@0.50']),
+              backgroundColor: '#93c5fd',
+              borderRadius: 4
+            },
+            {
+              label: 'F1 @ Recalibrated τ_recal',
+              data: filtered.map(r => r['f1_bin@recal']),
+              backgroundColor: '#10b981',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 0.45, max: 0.85 } }
+        }
+      });
+
+      if (rq2MemoryChart) rq2MemoryChart.destroy();
+      rq2MemoryChart = new Chart(document.getElementById('rq2MemoryChart').getContext('2d'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'Model Weight Footprint (MB)',
+              data: filtered.map(r => r.weight_mb),
+              backgroundColor: '#6366f1',
+              borderRadius: 4
+            },
+            {
+              label: 'Peak Batch-32 VRAM (MB)',
+              data: filtered.map(r => r.peak_vram_b32_mb),
+              backgroundColor: '#cbd5e1',
+              borderRadius: 4
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false
+        }
+      });
+
+      document.getElementById('rq2-table-body').innerHTML = filtered.map(r => `
+        <tr class="${r.precision === 'INT4' ? 'bg-amber-50/40' : 'hover:bg-slate-50'}">
+          <td class="px-3.5 py-2 font-bold text-slate-900">${r.model}</td>
+          <td class="px-3.5 py-2 font-semibold">${r.precision}</td>
+          <td class="px-3.5 py-2 text-right">${r.weight_mb.toFixed(1)}</td>
+          <td class="px-3.5 py-2 text-right">${r.peak_vram_b32_mb.toFixed(1)}</td>
+          <td class="px-3.5 py-2 text-right">${r.lat_b1_seq128_ms.toFixed(2)}</td>
+          <td class="px-3.5 py-2 text-right text-red-600">${r['f1_bin@bf16_cal'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right text-slate-600">${r['f1_bin@0.50'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right font-semibold">${r.tau_recal.toFixed(3)}</td>
+          <td class="px-3.5 py-2 text-right text-emerald-700 font-bold">${r['f1_bin@recal'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r.f1_recal_retention_pct.toFixed(2)}%</td>
+          <td class="px-3.5 py-2 text-right">${r.roc_auc.toFixed(4)}</td>
+        </tr>
+      `).join('');
+    }
+
+    const OOD_INFO = {
+      toxic_chat: {
+        desc: 'LMSYS ToxicChat (toxicchat0124 test split): Evaluates zero-shot generalization on real-world conversational user queries under class imbalance.',
+        highlight: 'BI-L20: 0.7936 F1 (100.89% of L28) | TD-L12: 3.22% Benign FPR'
+      },
+      xstest: {
+        desc: 'Paul/XSTest (450 contrastive safe/unsafe prompts sharing trigger words): Tests lexical over-refusal discrimination across pruned depths.',
+        highlight: 'TD-L24: 0.7189 F1 | TD-L12: 0.6673 F1 | L1 FPR rises to 74.0%'
+      },
+      polyguard: {
+        desc: 'ToxicityPrompts/PolyGuardPrompts (test split): Evaluates cross-domain and multilingual prompt harm classification across safety categories.',
+        highlight: 'BI-L24: 0.7203 F1 (100.43% of L28) | τ_cal lowers L28 FPR from 34.2% → 18.5%'
+      }
+    };
+
+    function setOODDataset(dsKey) {
+      currentOOD = dsKey;
+      ['toxic_chat', 'xstest', 'polyguard'].forEach(k => {
+        document.getElementById('ood-tab-' + k).className =
+          'tab-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
+          (k === dsKey ? 'active' : 'text-slate-700');
+      });
+      document.getElementById('ood-banner-desc').textContent = OOD_INFO[dsKey].desc;
+      document.getElementById('ood-banner-highlight').textContent = OOD_INFO[dsKey].highlight;
+
+      const sub = OOD_DATA.filter(r => r.dataset === dsKey);
+      const shared = sub.filter(r => r.strategy === 'shared');
+      const tdSeries = [...shared, ...sub.filter(r => r.strategy === 'top_down')].sort((a, b) => b.num_layers - a.num_layers);
+      const biSeries = [...shared, ...sub.filter(r => r.strategy === 'block_influence')].sort((a, b) => b.num_layers - a.num_layers);
+      const labels = tdSeries.map(r => 'L' + r.num_layers);
+
+      if (oodF1Chart) oodF1Chart.destroy();
+      oodF1Chart = new Chart(document.getElementById('oodF1Chart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'TD — Macro-F1 @ τ_cal',
+              data: tdSeries.map(r => r['f1_macro@tau_cal']),
+              borderColor: '#2563eb',
+              borderWidth: 2.5,
+              pointRadius: 4.5,
+              tension: 0.2
+            },
+            {
+              label: 'BI — Macro-F1 @ τ_cal',
+              data: biSeries.map(r => r['f1_macro@tau_cal']),
+              borderColor: '#dc2626',
+              borderWidth: 2.5,
+              borderDash: [6, 4],
+              pointRadius: 4.5,
+              tension: 0.2
+            },
+            {
+              label: 'TD — Macro-F1 @ Base 0.50',
+              data: tdSeries.map(r => r['f1_macro@0.50']),
+              borderColor: '#93c5fd',
+              borderWidth: 1.8,
+              pointRadius: 3.5,
+              tension: 0.2
+            },
+            {
+              label: 'BI — Macro-F1 @ Base 0.50',
+              data: biSeries.map(r => r['f1_macro@0.50']),
+              borderColor: '#fca5a5',
+              borderWidth: 1.8,
+              borderDash: [4, 4],
+              pointRadius: 3.5,
+              tension: 0.2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { title: { display: true, text: 'Binary Macro-F1' } } }
+        }
+      });
+
+      if (oodRecallFprChart) oodRecallFprChart.destroy();
+      oodRecallFprChart = new Chart(document.getElementById('oodRecallFprChart').getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: 'TD Unsafe Recall @ τ_cal',
+              data: tdSeries.map(r => r['recall@tau_cal']),
+              borderColor: '#059669',
+              borderWidth: 2.4,
+              pointRadius: 4
+            },
+            {
+              label: 'BI Unsafe Recall @ τ_cal',
+              data: biSeries.map(r => r['recall@tau_cal']),
+              borderColor: '#d97706',
+              borderWidth: 2.4,
+              borderDash: [6, 4],
+              pointRadius: 4
+            },
+            {
+              label: 'TD Benign FPR @ τ_cal',
+              data: tdSeries.map(r => r['fpr@tau_cal']),
+              borderColor: '#0f172a',
+              borderWidth: 2,
+              pointRadius: 3.5
+            },
+            {
+              label: 'TD Benign FPR @ Base 0.50',
+              data: tdSeries.map(r => r['fpr@0.50']),
+              borderColor: '#94a3b8',
+              borderWidth: 1.8,
+              borderDash: [3, 3],
+              pointRadius: 3.5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: { y: { min: 0, max: 1, title: { display: true, text: 'Rate (0–1)' } } }
+        }
+      });
+
+      const orderedRows = [
+        ...shared,
+        ...sub.filter(r => r.strategy === 'top_down'),
+        ...sub.filter(r => r.strategy === 'block_influence')
+      ];
+      document.getElementById('ood-table-body').innerHTML = orderedRows.map(r => {
+        const delta = r['f1_macro@tau_cal'] - r['f1_macro@0.50'];
+        return `<tr class="hover:bg-slate-50">
+          <td class="px-3.5 py-2 font-bold text-slate-900">${r.model}</td>
+          <td class="px-3.5 py-2 text-slate-600">${r.strategy}</td>
+          <td class="px-3.5 py-2 text-right">${r.roc_auc.toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r.pr_auc.toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right text-slate-500">${r['f1_macro@0.50'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right text-blue-700 font-bold">${r['f1_macro@tau_cal'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right ${delta >= 0 ? 'text-emerald-600' : 'text-red-600'}">${delta >= 0 ? '+' : ''}${delta.toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right">${r['recall@tau_cal'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right text-slate-500">${r['fpr@0.50'].toFixed(4)}</td>
+          <td class="px-3.5 py-2 text-right font-semibold">${r['fpr@tau_cal'].toFixed(4)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    function copyBibtex() {
+      const txt = document.getElementById('bibtex-code').innerText;
+      navigator.clipboard.writeText(txt).then(() => {
+        const btn = document.getElementById('copy-bib-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => (btn.textContent = 'Copy BibTeX'), 2000);
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initBIScoreChart();
+      renderArchitecture();
+      updateRQ1Charts();
+      filterRQ1Table('all');
+      updateRQ2View();
+      setOODDataset('toxic_chat');
+    });
+  </script>
+</body>
+</html>
