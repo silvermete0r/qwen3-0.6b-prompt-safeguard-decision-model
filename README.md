@@ -4,6 +4,14 @@
 
 - **Hugging Face Model Suite:** [`silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model`](https://huggingface.co/silvermete0r/qwen3-0.6b-prompt-safeguard-decision-model)
 - **Interactive Results Explorer:** Hosted via GitHub Pages from `web/index.html`
+- **Inference Notebook on CPU & T4 GPU (free):** [notebooks/qwen3_0_6b_prompt_safeguard_inference.ipynb](notebooks/qwen3_0_6b_prompt_safeguard_inference.ipynb)
+
+**Inference speed comparison results (for Qwen3PromptGuard L12):**
+
+| Device   | Dtype    | F1-Score | Prec.   | Recall  | Acc.    | Latency/Req | RPS       |
+|----------|----------|----------|---------|---------|---------|-------------|-----------|
+| CPU      | float32  | 0.9434   | 0.8929  | 1.0000  | 0.9400  |   121.98 ms |      8.20 |
+| CUDA:0   | bfloat16 | 0.9434   | 0.8929  | 1.0000  | 0.9400  |     **4.63** ms |    **215.81** |
 
 ---
 

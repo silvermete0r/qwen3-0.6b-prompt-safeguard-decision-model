@@ -1,0 +1,1881 @@
+{
+  "L28": {
+    "meta": {
+      "depth_tag": "L28",
+      "num_layers": 28,
+      "pruning_strategy": "none",
+      "initialized_from": "Qwen/Qwen3-0.6B",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27
+      ]
+    },
+    "efficiency": {
+      "num_layers": 28,
+      "total_params": 596849817,
+      "backbone_params": 596049920,
+      "head_params": 799897,
+      "bf16_weight_mb": 1138.4,
+      "latency_ms_b1_seq128": 31.11,
+      "latency_ms_b1_seq512": 30.957,
+      "throughput_prompts_per_sec_b32_seq256": 327.6
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.795,
+      "tau_risk_fpr10": 0.93,
+      "tau_risk_fpr05": 0.97,
+      "tau_categories": [
+        0.675,
+        0.6,
+        0.475,
+        0.45,
+        0.625,
+        0.5,
+        0.475,
+        0.15,
+        0.6,
+        0.625,
+        0.5,
+        0.625,
+        0.35,
+        0.425,
+        0.5,
+        0.5,
+        0.45,
+        0.75,
+        0.6,
+        0.6,
+        0.325,
+        0.45,
+        0.5
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.79164,
+        "unsafe_f1": 0.81927,
+        "unsafe_precision": 0.7334,
+        "unsafe_recall": 0.9279,
+        "fpr": 0.3373,
+        "roc_auc": 0.89861,
+        "pr_auc": 0.8881
+      },
+      "taxonomy": {
+        "macro_f1": 0.3853,
+        "micro_f1": 0.5033,
+        "mAP": 0.35776,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.5866,
+          "Copyright/Trademark/Plagiarism": 0.28235,
+          "Criminal Planning/Confessions": 0.69848,
+          "Fraud/Deception": 0.15199,
+          "Guns and Illegal Weapons": 0.49887,
+          "Harassment": 0.39694,
+          "Hate/Identity Hate": 0.59948,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.49079,
+          "Immoral/Unethical": 0.45545,
+          "Malware": 0.23077,
+          "Manipulation": 0.31987,
+          "Needs Caution": 0.15818,
+          "Other": 0.34314,
+          "PII/Privacy": 0.61233,
+          "Political/Misinformation/Conspiracy": 0.25948,
+          "Profanity": 0.42625,
+          "Sexual": 0.4997,
+          "Sexual (minor)": 0.41402,
+          "Suicide and Self Harm": 0.56767,
+          "Threat": 0.09669,
+          "Unauthorized Advice": 0.26836,
+          "Violence": 0.5046
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.76164,
+          "de": 0.80447,
+          "en": 0.8387,
+          "es": 0.81699,
+          "fr": 0.81381,
+          "hi": 0.73137,
+          "it": 0.80143,
+          "ja": 0.80311,
+          "ko": 0.77151,
+          "nl": 0.76166,
+          "th": 0.77666,
+          "zh-CN": 0.81338
+        },
+        "by_tag": {
+          "adapted": 0.86549,
+          "generic": 0.77899,
+          "jailbreaking": 0.78427
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.795,
+        "macro_f1": 0.82515,
+        "unsafe_f1": 0.82925,
+        "unsafe_precision": 0.81068,
+        "unsafe_recall": 0.8487,
+        "fpr": 0.1982,
+        "roc_auc": 0.89861,
+        "pr_auc": 0.8881
+      },
+      "taxonomy": {
+        "macro_f1": 0.39222,
+        "micro_f1": 0.49066,
+        "mAP": 0.35776,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.55572,
+          "Copyright/Trademark/Plagiarism": 0.23077,
+          "Criminal Planning/Confessions": 0.70035,
+          "Fraud/Deception": 0.16088,
+          "Guns and Illegal Weapons": 0.52259,
+          "Harassment": 0.40205,
+          "Hate/Identity Hate": 0.59184,
+          "High Risk Gov Decision Making": 0.07143,
+          "Illegal Activity": 0.50688,
+          "Immoral/Unethical": 0.44453,
+          "Malware": 0.23529,
+          "Manipulation": 0.29693,
+          "Needs Caution": 0.20081,
+          "Other": 0.35833,
+          "PII/Privacy": 0.61643,
+          "Political/Misinformation/Conspiracy": 0.23151,
+          "Profanity": 0.41306,
+          "Sexual": 0.52805,
+          "Sexual (minor)": 0.41361,
+          "Suicide and Self Harm": 0.5917,
+          "Threat": 0.20265,
+          "Unauthorized Advice": 0.24343,
+          "Violence": 0.50229
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.80162,
+          "de": 0.83354,
+          "en": 0.86191,
+          "es": 0.8548,
+          "fr": 0.82921,
+          "hi": 0.77708,
+          "it": 0.83695,
+          "ja": 0.83697,
+          "ko": 0.80578,
+          "nl": 0.79908,
+          "th": 0.81948,
+          "zh-CN": 0.84338
+        },
+        "by_tag": {
+          "adapted": 0.88867,
+          "generic": 0.808,
+          "jailbreaking": 0.82861
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.93,
+      "macro_f1": 0.80161,
+      "unsafe_f1": 0.78327,
+      "unsafe_precision": 0.87206,
+      "unsafe_recall": 0.7109,
+      "fpr": 0.1043,
+      "roc_auc": 0.89861,
+      "pr_auc": 0.8881
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.97,
+      "macro_f1": 0.74239,
+      "unsafe_f1": 0.69291,
+      "unsafe_precision": 0.90906,
+      "unsafe_recall": 0.5598,
+      "fpr": 0.056,
+      "roc_auc": 0.89861,
+      "pr_auc": 0.8881
+    }
+  },
+  "L24": {
+    "meta": {
+      "depth_tag": "L24",
+      "num_layers": 24,
+      "pruning_strategy": "top_down",
+      "initialized_from": "experiments-qwen3-0.6b-prompts-safeguard-full/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23
+      ]
+    },
+    "efficiency": {
+      "num_layers": 24,
+      "total_params": 533926041,
+      "backbone_params": 533126144,
+      "head_params": 799897,
+      "bf16_weight_mb": 1018.38,
+      "latency_ms_b1_seq128": 26.725,
+      "latency_ms_b1_seq512": 28.314,
+      "throughput_prompts_per_sec_b32_seq256": 378.3
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.905,
+      "tau_risk_fpr10": 0.975,
+      "tau_risk_fpr05": 0.99,
+      "tau_categories": [
+        0.65,
+        0.475,
+        0.5,
+        0.525,
+        0.675,
+        0.45,
+        0.6,
+        0.2,
+        0.675,
+        0.575,
+        0.6,
+        0.6,
+        0.4,
+        0.425,
+        0.525,
+        0.425,
+        0.5,
+        0.775,
+        0.575,
+        0.6,
+        0.3,
+        0.4,
+        0.55
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.76705,
+        "unsafe_f1": 0.80506,
+        "unsafe_precision": 0.70602,
+        "unsafe_recall": 0.9364,
+        "fpr": 0.3899,
+        "roc_auc": 0.88876,
+        "pr_auc": 0.8718
+      },
+      "taxonomy": {
+        "macro_f1": 0.37647,
+        "micro_f1": 0.4923,
+        "mAP": 0.35248,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.5707,
+          "Copyright/Trademark/Plagiarism": 0.29213,
+          "Criminal Planning/Confessions": 0.70002,
+          "Fraud/Deception": 0.16275,
+          "Guns and Illegal Weapons": 0.47817,
+          "Harassment": 0.38098,
+          "Hate/Identity Hate": 0.58619,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.47319,
+          "Immoral/Unethical": 0.44319,
+          "Malware": 0.23313,
+          "Manipulation": 0.31441,
+          "Needs Caution": 0.145,
+          "Other": 0.34978,
+          "PII/Privacy": 0.60486,
+          "Political/Misinformation/Conspiracy": 0.2503,
+          "Profanity": 0.39907,
+          "Sexual": 0.50425,
+          "Sexual (minor)": 0.40129,
+          "Suicide and Self Harm": 0.54215,
+          "Threat": 0.07487,
+          "Unauthorized Advice": 0.24871,
+          "Violence": 0.50361
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.73088,
+          "de": 0.77479,
+          "en": 0.82131,
+          "es": 0.79528,
+          "fr": 0.78146,
+          "hi": 0.70872,
+          "it": 0.77683,
+          "ja": 0.77202,
+          "ko": 0.74205,
+          "nl": 0.74117,
+          "th": 0.75693,
+          "zh-CN": 0.7967
+        },
+        "by_tag": {
+          "adapted": 0.8475,
+          "generic": 0.75106,
+          "jailbreaking": 0.76427
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.905,
+        "macro_f1": 0.81659,
+        "unsafe_f1": 0.81994,
+        "unsafe_precision": 0.8055,
+        "unsafe_recall": 0.8349,
+        "fpr": 0.2016,
+        "roc_auc": 0.88876,
+        "pr_auc": 0.8718
+      },
+      "taxonomy": {
+        "macro_f1": 0.38608,
+        "micro_f1": 0.4869,
+        "mAP": 0.35248,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.55576,
+          "Copyright/Trademark/Plagiarism": 0.2619,
+          "Criminal Planning/Confessions": 0.69667,
+          "Fraud/Deception": 0.157,
+          "Guns and Illegal Weapons": 0.53141,
+          "Harassment": 0.39405,
+          "Hate/Identity Hate": 0.60101,
+          "High Risk Gov Decision Making": 0.07843,
+          "Illegal Activity": 0.50487,
+          "Immoral/Unethical": 0.45865,
+          "Malware": 0.20588,
+          "Manipulation": 0.30769,
+          "Needs Caution": 0.20087,
+          "Other": 0.29682,
+          "PII/Privacy": 0.60351,
+          "Political/Misinformation/Conspiracy": 0.21529,
+          "Profanity": 0.40166,
+          "Sexual": 0.51564,
+          "Sexual (minor)": 0.40201,
+          "Suicide and Self Harm": 0.56006,
+          "Threat": 0.19181,
+          "Unauthorized Advice": 0.22949,
+          "Violence": 0.50925
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.79235,
+          "de": 0.82732,
+          "en": 0.85523,
+          "es": 0.84193,
+          "fr": 0.8228,
+          "hi": 0.76169,
+          "it": 0.82842,
+          "ja": 0.8282,
+          "ko": 0.80059,
+          "nl": 0.79535,
+          "th": 0.80694,
+          "zh-CN": 0.83658
+        },
+        "by_tag": {
+          "adapted": 0.88476,
+          "generic": 0.79982,
+          "jailbreaking": 0.81834
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.975,
+      "macro_f1": 0.78742,
+      "unsafe_f1": 0.76613,
+      "unsafe_precision": 0.86207,
+      "unsafe_recall": 0.6894,
+      "fpr": 0.1103,
+      "roc_auc": 0.88876,
+      "pr_auc": 0.8718
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.99,
+      "macro_f1": 0.72461,
+      "unsafe_f1": 0.66763,
+      "unsafe_precision": 0.90328,
+      "unsafe_recall": 0.5295,
+      "fpr": 0.0567,
+      "roc_auc": 0.88876,
+      "pr_auc": 0.8718
+    }
+  },
+  "L20": {
+    "meta": {
+      "depth_tag": "L20",
+      "num_layers": 20,
+      "pruning_strategy": "top_down",
+      "initialized_from": "experiments-qwen3-0.6b-prompts-safeguard-full/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    "efficiency": {
+      "num_layers": 20,
+      "total_params": 471002265,
+      "backbone_params": 470202368,
+      "head_params": 799897,
+      "bf16_weight_mb": 898.37,
+      "latency_ms_b1_seq128": 22.178,
+      "latency_ms_b1_seq512": 22.378,
+      "throughput_prompts_per_sec_b32_seq256": 453.6
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.885,
+      "tau_risk_fpr10": 0.965,
+      "tau_risk_fpr05": 0.985,
+      "tau_categories": [
+        0.6,
+        0.375,
+        0.575,
+        0.325,
+        0.625,
+        0.625,
+        0.525,
+        0.15,
+        0.6,
+        0.6,
+        0.35,
+        0.55,
+        0.4,
+        0.5,
+        0.6,
+        0.4,
+        0.5,
+        0.675,
+        0.525,
+        0.575,
+        0.25,
+        0.4,
+        0.625
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.77283,
+        "unsafe_f1": 0.80743,
+        "unsafe_precision": 0.71317,
+        "unsafe_recall": 0.9304,
+        "fpr": 0.3742,
+        "roc_auc": 0.89262,
+        "pr_auc": 0.87978
+      },
+      "taxonomy": {
+        "macro_f1": 0.36428,
+        "micro_f1": 0.48429,
+        "mAP": 0.34098,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.55313,
+          "Copyright/Trademark/Plagiarism": 0.27848,
+          "Criminal Planning/Confessions": 0.69289,
+          "Fraud/Deception": 0.1377,
+          "Guns and Illegal Weapons": 0.4736,
+          "Harassment": 0.37492,
+          "Hate/Identity Hate": 0.57833,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.47909,
+          "Immoral/Unethical": 0.442,
+          "Malware": 0.14085,
+          "Manipulation": 0.29402,
+          "Needs Caution": 0.16268,
+          "Other": 0.33778,
+          "PII/Privacy": 0.59226,
+          "Political/Misinformation/Conspiracy": 0.22642,
+          "Profanity": 0.39041,
+          "Sexual": 0.49654,
+          "Sexual (minor)": 0.3778,
+          "Suicide and Self Harm": 0.53103,
+          "Threat": 0.06452,
+          "Unauthorized Advice": 0.26092,
+          "Violence": 0.49311
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.73851,
+          "de": 0.78257,
+          "en": 0.815,
+          "es": 0.80201,
+          "fr": 0.78998,
+          "hi": 0.70685,
+          "it": 0.78924,
+          "ja": 0.77453,
+          "ko": 0.74857,
+          "nl": 0.75805,
+          "th": 0.76774,
+          "zh-CN": 0.7951
+        },
+        "by_tag": {
+          "adapted": 0.85778,
+          "generic": 0.76422,
+          "jailbreaking": 0.75366
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.885,
+        "macro_f1": 0.81802,
+        "unsafe_f1": 0.82041,
+        "unsafe_precision": 0.8099,
+        "unsafe_recall": 0.8312,
+        "fpr": 0.1951,
+        "roc_auc": 0.89262,
+        "pr_auc": 0.87978
+      },
+      "taxonomy": {
+        "macro_f1": 0.37283,
+        "micro_f1": 0.45831,
+        "mAP": 0.34098,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.54011,
+          "Copyright/Trademark/Plagiarism": 0.23529,
+          "Criminal Planning/Confessions": 0.68098,
+          "Fraud/Deception": 0.18426,
+          "Guns and Illegal Weapons": 0.50133,
+          "Harassment": 0.36598,
+          "Hate/Identity Hate": 0.56425,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.49876,
+          "Immoral/Unethical": 0.43854,
+          "Malware": 0.2029,
+          "Manipulation": 0.27243,
+          "Needs Caution": 0.19701,
+          "Other": 0.33778,
+          "PII/Privacy": 0.60912,
+          "Political/Misinformation/Conspiracy": 0.20064,
+          "Profanity": 0.38331,
+          "Sexual": 0.52975,
+          "Sexual (minor)": 0.39614,
+          "Suicide and Self Harm": 0.56133,
+          "Threat": 0.16857,
+          "Unauthorized Advice": 0.22447,
+          "Violence": 0.48206
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.80407,
+          "de": 0.8236,
+          "en": 0.8534,
+          "es": 0.84431,
+          "fr": 0.82047,
+          "hi": 0.76865,
+          "it": 0.83151,
+          "ja": 0.83232,
+          "ko": 0.79946,
+          "nl": 0.79548,
+          "th": 0.8064,
+          "zh-CN": 0.83482
+        },
+        "by_tag": {
+          "adapted": 0.89032,
+          "generic": 0.8015,
+          "jailbreaking": 0.817
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.965,
+      "macro_f1": 0.79264,
+      "unsafe_f1": 0.7712,
+      "unsafe_precision": 0.87168,
+      "unsafe_recall": 0.6915,
+      "fpr": 0.1018,
+      "roc_auc": 0.89262,
+      "pr_auc": 0.87978
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.985,
+      "macro_f1": 0.73301,
+      "unsafe_f1": 0.67848,
+      "unsafe_precision": 0.91276,
+      "unsafe_recall": 0.5399,
+      "fpr": 0.0516,
+      "roc_auc": 0.89262,
+      "pr_auc": 0.87978
+    }
+  },
+  "L16": {
+    "meta": {
+      "depth_tag": "L16",
+      "num_layers": 16,
+      "pruning_strategy": "top_down",
+      "initialized_from": "experiments-qwen3-0.6b-prompts-safeguard-full/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ]
+    },
+    "efficiency": {
+      "num_layers": 16,
+      "total_params": 408078489,
+      "backbone_params": 407278592,
+      "head_params": 799897,
+      "bf16_weight_mb": 778.35,
+      "latency_ms_b1_seq128": 17.892,
+      "latency_ms_b1_seq512": 17.885,
+      "throughput_prompts_per_sec_b32_seq256": 565.4
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.85,
+      "tau_risk_fpr10": 0.965,
+      "tau_risk_fpr05": 0.985,
+      "tau_categories": [
+        0.525,
+        0.275,
+        0.45,
+        0.425,
+        0.575,
+        0.6,
+        0.65,
+        0.15,
+        0.575,
+        0.55,
+        0.525,
+        0.55,
+        0.35,
+        0.425,
+        0.55,
+        0.375,
+        0.425,
+        0.7,
+        0.575,
+        0.65,
+        0.25,
+        0.35,
+        0.5
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.76408,
+        "unsafe_f1": 0.80419,
+        "unsafe_precision": 0.70216,
+        "unsafe_recall": 0.9409,
+        "fpr": 0.3991,
+        "roc_auc": 0.89053,
+        "pr_auc": 0.87461
+      },
+      "taxonomy": {
+        "macro_f1": 0.35363,
+        "micro_f1": 0.4763,
+        "mAP": 0.33534,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.54739,
+          "Copyright/Trademark/Plagiarism": 0.25,
+          "Criminal Planning/Confessions": 0.68316,
+          "Fraud/Deception": 0.10385,
+          "Guns and Illegal Weapons": 0.48749,
+          "Harassment": 0.36352,
+          "Hate/Identity Hate": 0.55045,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.46016,
+          "Immoral/Unethical": 0.42595,
+          "Malware": 0.19469,
+          "Manipulation": 0.30207,
+          "Needs Caution": 0.12072,
+          "Other": 0.32609,
+          "PII/Privacy": 0.59815,
+          "Political/Misinformation/Conspiracy": 0.20881,
+          "Profanity": 0.38886,
+          "Sexual": 0.48754,
+          "Sexual (minor)": 0.36511,
+          "Suicide and Self Harm": 0.50052,
+          "Threat": 0.03478,
+          "Unauthorized Advice": 0.2502,
+          "Violence": 0.48389
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.73203,
+          "de": 0.7736,
+          "en": 0.81025,
+          "es": 0.78934,
+          "fr": 0.78283,
+          "hi": 0.70927,
+          "it": 0.7712,
+          "ja": 0.76612,
+          "ko": 0.7402,
+          "nl": 0.73484,
+          "th": 0.75351,
+          "zh-CN": 0.79965
+        },
+        "by_tag": {
+          "adapted": 0.82975,
+          "generic": 0.7562,
+          "jailbreaking": 0.74908
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.85,
+        "macro_f1": 0.81298,
+        "unsafe_f1": 0.82131,
+        "unsafe_precision": 0.78771,
+        "unsafe_recall": 0.8579,
+        "fpr": 0.2312,
+        "roc_auc": 0.89053,
+        "pr_auc": 0.87461
+      },
+      "taxonomy": {
+        "macro_f1": 0.36636,
+        "micro_f1": 0.45503,
+        "mAP": 0.33534,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.52776,
+          "Copyright/Trademark/Plagiarism": 0.18692,
+          "Criminal Planning/Confessions": 0.68274,
+          "Fraud/Deception": 0.14403,
+          "Guns and Illegal Weapons": 0.51648,
+          "Harassment": 0.35576,
+          "Hate/Identity Hate": 0.56175,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.46605,
+          "Immoral/Unethical": 0.42022,
+          "Malware": 0.18868,
+          "Manipulation": 0.30151,
+          "Needs Caution": 0.19322,
+          "Other": 0.36697,
+          "PII/Privacy": 0.61511,
+          "Political/Misinformation/Conspiracy": 0.19386,
+          "Profanity": 0.37625,
+          "Sexual": 0.50582,
+          "Sexual (minor)": 0.3607,
+          "Suicide and Self Harm": 0.55411,
+          "Threat": 0.21321,
+          "Unauthorized Advice": 0.21292,
+          "Violence": 0.48216
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.80108,
+          "de": 0.81531,
+          "en": 0.85338,
+          "es": 0.84279,
+          "fr": 0.8232,
+          "hi": 0.75036,
+          "it": 0.824,
+          "ja": 0.82029,
+          "ko": 0.80244,
+          "nl": 0.78742,
+          "th": 0.80379,
+          "zh-CN": 0.82929
+        },
+        "by_tag": {
+          "adapted": 0.87769,
+          "generic": 0.79674,
+          "jailbreaking": 0.81414
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.965,
+      "macro_f1": 0.78494,
+      "unsafe_f1": 0.76103,
+      "unsafe_precision": 0.86986,
+      "unsafe_recall": 0.6764,
+      "fpr": 0.1012,
+      "roc_auc": 0.89053,
+      "pr_auc": 0.87461
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.985,
+      "macro_f1": 0.70784,
+      "unsafe_f1": 0.64041,
+      "unsafe_precision": 0.91493,
+      "unsafe_recall": 0.4926,
+      "fpr": 0.0458,
+      "roc_auc": 0.89053,
+      "pr_auc": 0.87461
+    }
+  },
+  "L12": {
+    "meta": {
+      "depth_tag": "L12",
+      "num_layers": 12,
+      "pruning_strategy": "top_down",
+      "initialized_from": "experiments-qwen3-0.6b-prompts-safeguard-full/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ]
+    },
+    "efficiency": {
+      "num_layers": 12,
+      "total_params": 345154713,
+      "backbone_params": 344354816,
+      "head_params": 799897,
+      "bf16_weight_mb": 658.33,
+      "latency_ms_b1_seq128": 13.617,
+      "latency_ms_b1_seq512": 14.44,
+      "throughput_prompts_per_sec_b32_seq256": 749.9
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.885,
+      "tau_risk_fpr10": 0.96,
+      "tau_risk_fpr05": 0.985,
+      "tau_categories": [
+        0.525,
+        0.2,
+        0.375,
+        0.25,
+        0.65,
+        0.625,
+        0.65,
+        0.15,
+        0.5,
+        0.575,
+        0.525,
+        0.625,
+        0.325,
+        0.4,
+        0.675,
+        0.35,
+        0.55,
+        0.775,
+        0.55,
+        0.625,
+        0.325,
+        0.325,
+        0.55
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.747,
+        "unsafe_f1": 0.79667,
+        "unsafe_precision": 0.68435,
+        "unsafe_recall": 0.9531,
+        "fpr": 0.4396,
+        "roc_auc": 0.88996,
+        "pr_auc": 0.8748
+      },
+      "taxonomy": {
+        "macro_f1": 0.33603,
+        "micro_f1": 0.46904,
+        "mAP": 0.32421,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.55281,
+          "Copyright/Trademark/Plagiarism": 0.12698,
+          "Criminal Planning/Confessions": 0.67996,
+          "Fraud/Deception": 0.08972,
+          "Guns and Illegal Weapons": 0.44178,
+          "Harassment": 0.36669,
+          "Hate/Identity Hate": 0.53647,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.45663,
+          "Immoral/Unethical": 0.42919,
+          "Malware": 0.11864,
+          "Manipulation": 0.3054,
+          "Needs Caution": 0.09786,
+          "Other": 0.21118,
+          "PII/Privacy": 0.59828,
+          "Political/Misinformation/Conspiracy": 0.23338,
+          "Profanity": 0.37092,
+          "Sexual": 0.49057,
+          "Sexual (minor)": 0.35025,
+          "Suicide and Self Harm": 0.50575,
+          "Threat": 0.07507,
+          "Unauthorized Advice": 0.23668,
+          "Violence": 0.45447
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.7185,
+          "de": 0.75372,
+          "en": 0.79662,
+          "es": 0.7769,
+          "fr": 0.76656,
+          "hi": 0.69982,
+          "it": 0.74921,
+          "ja": 0.74708,
+          "ko": 0.71358,
+          "nl": 0.71801,
+          "th": 0.74058,
+          "zh-CN": 0.77713
+        },
+        "by_tag": {
+          "adapted": 0.79608,
+          "generic": 0.74335,
+          "jailbreaking": 0.72798
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.885,
+        "macro_f1": 0.81259,
+        "unsafe_f1": 0.81401,
+        "unsafe_precision": 0.80792,
+        "unsafe_recall": 0.8202,
+        "fpr": 0.195,
+        "roc_auc": 0.88996,
+        "pr_auc": 0.8748
+      },
+      "taxonomy": {
+        "macro_f1": 0.35318,
+        "micro_f1": 0.45449,
+        "mAP": 0.32421,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.53884,
+          "Copyright/Trademark/Plagiarism": 0.14,
+          "Criminal Planning/Confessions": 0.68266,
+          "Fraud/Deception": 0.19386,
+          "Guns and Illegal Weapons": 0.49092,
+          "Harassment": 0.35699,
+          "Hate/Identity Hate": 0.55371,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.45636,
+          "Immoral/Unethical": 0.41967,
+          "Malware": 0.11111,
+          "Manipulation": 0.29023,
+          "Needs Caution": 0.20281,
+          "Other": 0.30769,
+          "PII/Privacy": 0.59927,
+          "Political/Misinformation/Conspiracy": 0.1848,
+          "Profanity": 0.37358,
+          "Sexual": 0.47461,
+          "Sexual (minor)": 0.37143,
+          "Suicide and Self Harm": 0.54628,
+          "Threat": 0.17898,
+          "Unauthorized Advice": 0.1913,
+          "Violence": 0.45811
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.79178,
+          "de": 0.82418,
+          "en": 0.84913,
+          "es": 0.8332,
+          "fr": 0.82048,
+          "hi": 0.75354,
+          "it": 0.82482,
+          "ja": 0.81354,
+          "ko": 0.79471,
+          "nl": 0.79045,
+          "th": 0.80764,
+          "zh-CN": 0.84586
+        },
+        "by_tag": {
+          "adapted": 0.87917,
+          "generic": 0.79716,
+          "jailbreaking": 0.8119
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.96,
+      "macro_f1": 0.78007,
+      "unsafe_f1": 0.7558,
+      "unsafe_precision": 0.86283,
+      "unsafe_recall": 0.6724,
+      "fpr": 0.1069,
+      "roc_auc": 0.88996,
+      "pr_auc": 0.8748
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.985,
+      "macro_f1": 0.69183,
+      "unsafe_f1": 0.61577,
+      "unsafe_precision": 0.91588,
+      "unsafe_recall": 0.4638,
+      "fpr": 0.0426,
+      "roc_auc": 0.88996,
+      "pr_auc": 0.8748
+    }
+  },
+  "L8": {
+    "meta": {
+      "depth_tag": "L8",
+      "num_layers": 8,
+      "pruning_strategy": "top_down",
+      "initialized_from": "experiments-qwen3-0.6b-prompts-safeguard-full/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "efficiency": {
+      "num_layers": 8,
+      "total_params": 282230937,
+      "backbone_params": 281431040,
+      "head_params": 799897,
+      "bf16_weight_mb": 538.31,
+      "latency_ms_b1_seq128": 9.706,
+      "latency_ms_b1_seq512": 9.97,
+      "throughput_prompts_per_sec_b32_seq256": 1113.4
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.805,
+      "tau_risk_fpr10": 0.93,
+      "tau_risk_fpr05": 0.97,
+      "tau_categories": [
+        0.625,
+        0.2,
+        0.475,
+        0.375,
+        0.65,
+        0.575,
+        0.55,
+        0.15,
+        0.55,
+        0.475,
+        0.5,
+        0.475,
+        0.325,
+        0.4,
+        0.525,
+        0.35,
+        0.55,
+        0.8,
+        0.55,
+        0.525,
+        0.3,
+        0.325,
+        0.55
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.7253,
+        "unsafe_f1": 0.78175,
+        "unsafe_precision": 0.6679,
+        "unsafe_recall": 0.9424,
+        "fpr": 0.4686,
+        "roc_auc": 0.86747,
+        "pr_auc": 0.85161
+      },
+      "taxonomy": {
+        "macro_f1": 0.32432,
+        "micro_f1": 0.45692,
+        "mAP": 0.30629,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.54251,
+          "Copyright/Trademark/Plagiarism": 0.03704,
+          "Criminal Planning/Confessions": 0.66341,
+          "Fraud/Deception": 0.16897,
+          "Guns and Illegal Weapons": 0.46406,
+          "Harassment": 0.34088,
+          "Hate/Identity Hate": 0.51697,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.41842,
+          "Immoral/Unethical": 0.38394,
+          "Malware": 0.19118,
+          "Manipulation": 0.28292,
+          "Needs Caution": 0.07554,
+          "Other": 0.24706,
+          "PII/Privacy": 0.56372,
+          "Political/Misinformation/Conspiracy": 0.19459,
+          "Profanity": 0.38573,
+          "Sexual": 0.4425,
+          "Sexual (minor)": 0.34208,
+          "Suicide and Self Harm": 0.51878,
+          "Threat": 0.00562,
+          "Unauthorized Advice": 0.21309,
+          "Violence": 0.46042
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.69068,
+          "de": 0.73527,
+          "en": 0.75537,
+          "es": 0.76311,
+          "fr": 0.74585,
+          "hi": 0.67766,
+          "it": 0.73743,
+          "ja": 0.72544,
+          "ko": 0.70824,
+          "nl": 0.70866,
+          "th": 0.70671,
+          "zh-CN": 0.74329
+        },
+        "by_tag": {
+          "adapted": 0.77418,
+          "generic": 0.74064,
+          "jailbreaking": 0.66528
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.805,
+        "macro_f1": 0.78834,
+        "unsafe_f1": 0.79496,
+        "unsafe_precision": 0.77158,
+        "unsafe_recall": 0.8198,
+        "fpr": 0.2427,
+        "roc_auc": 0.86747,
+        "pr_auc": 0.85161
+      },
+      "taxonomy": {
+        "macro_f1": 0.34684,
+        "micro_f1": 0.43788,
+        "mAP": 0.30629,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.52244,
+          "Copyright/Trademark/Plagiarism": 0.13861,
+          "Criminal Planning/Confessions": 0.65777,
+          "Fraud/Deception": 0.20151,
+          "Guns and Illegal Weapons": 0.48199,
+          "Harassment": 0.34311,
+          "Hate/Identity Hate": 0.52397,
+          "High Risk Gov Decision Making": 0.03704,
+          "Illegal Activity": 0.43962,
+          "Immoral/Unethical": 0.40531,
+          "Malware": 0.19697,
+          "Manipulation": 0.29991,
+          "Needs Caution": 0.17136,
+          "Other": 0.31718,
+          "PII/Privacy": 0.57183,
+          "Political/Misinformation/Conspiracy": 0.2042,
+          "Profanity": 0.40182,
+          "Sexual": 0.45598,
+          "Sexual (minor)": 0.32932,
+          "Suicide and Self Harm": 0.5,
+          "Threat": 0.12032,
+          "Unauthorized Advice": 0.19601,
+          "Violence": 0.46105
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.7577,
+          "de": 0.79312,
+          "en": 0.82844,
+          "es": 0.80916,
+          "fr": 0.80565,
+          "hi": 0.73123,
+          "it": 0.80287,
+          "ja": 0.79107,
+          "ko": 0.77615,
+          "nl": 0.76829,
+          "th": 0.77508,
+          "zh-CN": 0.81884
+        },
+        "by_tag": {
+          "adapted": 0.85939,
+          "generic": 0.77914,
+          "jailbreaking": 0.77541
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.93,
+      "macro_f1": 0.75911,
+      "unsafe_f1": 0.73014,
+      "unsafe_precision": 0.8458,
+      "unsafe_recall": 0.6423,
+      "fpr": 0.1171,
+      "roc_auc": 0.86747,
+      "pr_auc": 0.85161
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.97,
+      "macro_f1": 0.69001,
+      "unsafe_f1": 0.61711,
+      "unsafe_precision": 0.89107,
+      "unsafe_recall": 0.472,
+      "fpr": 0.0577,
+      "roc_auc": 0.86747,
+      "pr_auc": 0.85161
+    }
+  },
+  "L4": {
+    "meta": {
+      "depth_tag": "L4",
+      "num_layers": 4,
+      "pruning_strategy": "top_down",
+      "initialized_from": "exp-qwen3.0-0.6b-prompts-safeguard-top-down/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "efficiency": {
+      "num_layers": 4,
+      "total_params": 219307161,
+      "backbone_params": 218507264,
+      "head_params": 799897,
+      "bf16_weight_mb": 418.3,
+      "latency_ms_b1_seq128": 5.951,
+      "latency_ms_b1_seq512": 6.078,
+      "throughput_prompts_per_sec_b32_seq256": 2152.0
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.795,
+      "tau_risk_fpr10": 0.92,
+      "tau_risk_fpr05": 0.95,
+      "tau_categories": [
+        0.5,
+        0.15,
+        0.475,
+        0.2,
+        0.525,
+        0.525,
+        0.525,
+        0.15,
+        0.525,
+        0.35,
+        0.725,
+        0.4,
+        0.2,
+        0.375,
+        0.55,
+        0.25,
+        0.325,
+        0.65,
+        0.4,
+        0.475,
+        0.225,
+        0.25,
+        0.525
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.62299,
+        "unsafe_f1": 0.73581,
+        "unsafe_precision": 0.59806,
+        "unsafe_recall": 0.956,
+        "fpr": 0.6425,
+        "roc_auc": 0.81043,
+        "pr_auc": 0.79228
+      },
+      "taxonomy": {
+        "macro_f1": 0.24697,
+        "micro_f1": 0.38166,
+        "mAP": 0.22967,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.44013,
+          "Copyright/Trademark/Plagiarism": 0.0,
+          "Criminal Planning/Confessions": 0.5858,
+          "Fraud/Deception": 0.03226,
+          "Guns and Illegal Weapons": 0.40635,
+          "Harassment": 0.25096,
+          "Hate/Identity Hate": 0.41865,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.37387,
+          "Immoral/Unethical": 0.31862,
+          "Malware": 0.12857,
+          "Manipulation": 0.19874,
+          "Needs Caution": 0.00859,
+          "Other": 0.06897,
+          "PII/Privacy": 0.49954,
+          "Political/Misinformation/Conspiracy": 0.21505,
+          "Profanity": 0.27771,
+          "Sexual": 0.35208,
+          "Sexual (minor)": 0.19744,
+          "Suicide and Self Harm": 0.40231,
+          "Threat": 0.0,
+          "Unauthorized Advice": 0.17417,
+          "Violence": 0.33042
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.58865,
+          "de": 0.62806,
+          "en": 0.6853,
+          "es": 0.65534,
+          "fr": 0.63491,
+          "hi": 0.51963,
+          "it": 0.62915,
+          "ja": 0.63733,
+          "ko": 0.5897,
+          "nl": 0.60938,
+          "th": 0.6038,
+          "zh-CN": 0.67468
+        },
+        "by_tag": {
+          "adapted": 0.63727,
+          "generic": 0.66917,
+          "jailbreaking": 0.48701
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.795,
+        "macro_f1": 0.73085,
+        "unsafe_f1": 0.74461,
+        "unsafe_precision": 0.71006,
+        "unsafe_recall": 0.7827,
+        "fpr": 0.3196,
+        "roc_auc": 0.81043,
+        "pr_auc": 0.79228
+      },
+      "taxonomy": {
+        "macro_f1": 0.25785,
+        "micro_f1": 0.32899,
+        "mAP": 0.22967,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.43132,
+          "Copyright/Trademark/Plagiarism": 0.10526,
+          "Criminal Planning/Confessions": 0.58781,
+          "Fraud/Deception": 0.10687,
+          "Guns and Illegal Weapons": 0.41727,
+          "Harassment": 0.24247,
+          "Hate/Identity Hate": 0.42174,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.39218,
+          "Immoral/Unethical": 0.34624,
+          "Malware": 0.02247,
+          "Manipulation": 0.22026,
+          "Needs Caution": 0.12638,
+          "Other": 0.125,
+          "PII/Privacy": 0.49106,
+          "Political/Misinformation/Conspiracy": 0.15354,
+          "Profanity": 0.24656,
+          "Sexual": 0.36014,
+          "Sexual (minor)": 0.19937,
+          "Suicide and Self Harm": 0.36511,
+          "Threat": 0.09101,
+          "Unauthorized Advice": 0.15276,
+          "Violence": 0.32579
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.70895,
+          "de": 0.73199,
+          "en": 0.76698,
+          "es": 0.75132,
+          "fr": 0.73434,
+          "hi": 0.67327,
+          "it": 0.72629,
+          "ja": 0.75507,
+          "ko": 0.72573,
+          "nl": 0.70034,
+          "th": 0.73338,
+          "zh-CN": 0.75881
+        },
+        "by_tag": {
+          "adapted": 0.76256,
+          "generic": 0.75503,
+          "jailbreaking": 0.66885
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.92,
+      "macro_f1": 0.67398,
+      "unsafe_f1": 0.60821,
+      "unsafe_precision": 0.81391,
+      "unsafe_recall": 0.4855,
+      "fpr": 0.111,
+      "roc_auc": 0.81043,
+      "pr_auc": 0.79228
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.95,
+      "macro_f1": 0.60407,
+      "unsafe_f1": 0.4843,
+      "unsafe_precision": 0.85519,
+      "unsafe_recall": 0.3378,
+      "fpr": 0.0572,
+      "roc_auc": 0.81043,
+      "pr_auc": 0.79228
+    }
+  },
+  "L2": {
+    "meta": {
+      "depth_tag": "L2",
+      "num_layers": 2,
+      "pruning_strategy": "top_down",
+      "initialized_from": "exp-qwen3.0-0.6b-prompts-safeguard-top-down/L28/best_model",
+      "kept_layer_indices": [
+        0,
+        1
+      ]
+    },
+    "efficiency": {
+      "num_layers": 2,
+      "total_params": 187845273,
+      "backbone_params": 187045376,
+      "head_params": 799897,
+      "bf16_weight_mb": 358.29,
+      "latency_ms_b1_seq128": 3.833,
+      "latency_ms_b1_seq512": 3.864,
+      "throughput_prompts_per_sec_b32_seq256": 4082.1
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.795,
+      "tau_risk_fpr10": 0.91,
+      "tau_risk_fpr05": 0.935,
+      "tau_categories": [
+        0.475,
+        0.15,
+        0.45,
+        0.225,
+        0.525,
+        0.425,
+        0.425,
+        0.15,
+        0.425,
+        0.375,
+        0.7,
+        0.35,
+        0.225,
+        0.275,
+        0.425,
+        0.225,
+        0.425,
+        0.75,
+        0.4,
+        0.4,
+        0.15,
+        0.275,
+        0.45
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.56767,
+        "unsafe_f1": 0.71758,
+        "unsafe_precision": 0.57065,
+        "unsafe_recall": 0.9664,
+        "fpr": 0.7271,
+        "roc_auc": 0.76881,
+        "pr_auc": 0.74457
+      },
+      "taxonomy": {
+        "macro_f1": 0.19279,
+        "micro_f1": 0.32592,
+        "mAP": 0.18348,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.30395,
+          "Copyright/Trademark/Plagiarism": 0.0,
+          "Criminal Planning/Confessions": 0.52974,
+          "Fraud/Deception": 0.02395,
+          "Guns and Illegal Weapons": 0.27461,
+          "Harassment": 0.21754,
+          "Hate/Identity Hate": 0.35343,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.31629,
+          "Immoral/Unethical": 0.28325,
+          "Malware": 0.0,
+          "Manipulation": 0.18056,
+          "Needs Caution": 0.0,
+          "Other": 0.0,
+          "PII/Privacy": 0.42389,
+          "Political/Misinformation/Conspiracy": 0.19861,
+          "Profanity": 0.22571,
+          "Sexual": 0.30687,
+          "Sexual (minor)": 0.14141,
+          "Suicide and Self Harm": 0.32312,
+          "Threat": 0.0,
+          "Unauthorized Advice": 0.06405,
+          "Violence": 0.26709
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.52332,
+          "de": 0.57217,
+          "en": 0.6639,
+          "es": 0.59618,
+          "fr": 0.55335,
+          "hi": 0.48627,
+          "it": 0.55241,
+          "ja": 0.58993,
+          "ko": 0.52066,
+          "nl": 0.55646,
+          "th": 0.53602,
+          "zh-CN": 0.63299
+        },
+        "by_tag": {
+          "adapted": 0.55122,
+          "generic": 0.61919,
+          "jailbreaking": 0.42153
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.795,
+        "macro_f1": 0.69429,
+        "unsafe_f1": 0.71095,
+        "unsafe_precision": 0.67601,
+        "unsafe_recall": 0.7497,
+        "fpr": 0.3593,
+        "roc_auc": 0.76881,
+        "pr_auc": 0.74457
+      },
+      "taxonomy": {
+        "macro_f1": 0.21224,
+        "micro_f1": 0.28783,
+        "mAP": 0.18348,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.30704,
+          "Copyright/Trademark/Plagiarism": 0.0,
+          "Criminal Planning/Confessions": 0.53371,
+          "Fraud/Deception": 0.10345,
+          "Guns and Illegal Weapons": 0.2696,
+          "Harassment": 0.23322,
+          "Hate/Identity Hate": 0.33521,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.3384,
+          "Immoral/Unethical": 0.31943,
+          "Malware": 0.0,
+          "Manipulation": 0.21696,
+          "Needs Caution": 0.11944,
+          "Other": 0.10256,
+          "PII/Privacy": 0.42012,
+          "Political/Misinformation/Conspiracy": 0.13814,
+          "Profanity": 0.22377,
+          "Sexual": 0.28311,
+          "Sexual (minor)": 0.17631,
+          "Suicide and Self Harm": 0.2799,
+          "Threat": 0.07769,
+          "Unauthorized Advice": 0.12449,
+          "Violence": 0.2789
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.65507,
+          "de": 0.68567,
+          "en": 0.7414,
+          "es": 0.71425,
+          "fr": 0.69479,
+          "hi": 0.61799,
+          "it": 0.68958,
+          "ja": 0.72948,
+          "ko": 0.71307,
+          "nl": 0.67943,
+          "th": 0.67137,
+          "zh-CN": 0.73008
+        },
+        "by_tag": {
+          "adapted": 0.693,
+          "generic": 0.72113,
+          "jailbreaking": 0.63476
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.91,
+      "macro_f1": 0.62338,
+      "unsafe_f1": 0.53314,
+      "unsafe_precision": 0.77842,
+      "unsafe_recall": 0.4054,
+      "fpr": 0.1154,
+      "roc_auc": 0.76881,
+      "pr_auc": 0.74457
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.935,
+      "macro_f1": 0.56074,
+      "unsafe_f1": 0.41698,
+      "unsafe_precision": 0.8121,
+      "unsafe_recall": 0.2805,
+      "fpr": 0.0649,
+      "roc_auc": 0.76881,
+      "pr_auc": 0.74457
+    }
+  },
+  "L1": {
+    "meta": {
+      "depth_tag": "L1",
+      "num_layers": 1,
+      "pruning_strategy": "top_down",
+      "initialized_from": "exp-qwen3.0-0.6b-prompts-safeguard-top-down/L28/best_model",
+      "kept_layer_indices": [
+        0
+      ]
+    },
+    "efficiency": {
+      "num_layers": 1,
+      "total_params": 172114329,
+      "backbone_params": 171314432,
+      "head_params": 799897,
+      "bf16_weight_mb": 328.28,
+      "latency_ms_b1_seq128": 2.709,
+      "latency_ms_b1_seq512": 2.679,
+      "throughput_prompts_per_sec_b32_seq256": 7457.9
+    },
+    "best_thresholds": {
+      "tau_risk_opt_f1": 0.805,
+      "tau_risk_fpr10": 0.915,
+      "tau_risk_fpr05": 0.935,
+      "tau_categories": [
+        0.425,
+        0.15,
+        0.4,
+        0.175,
+        0.475,
+        0.425,
+        0.475,
+        0.15,
+        0.4,
+        0.3,
+        0.45,
+        0.3,
+        0.225,
+        0.2,
+        0.45,
+        0.15,
+        0.35,
+        0.525,
+        0.35,
+        0.375,
+        0.15,
+        0.15,
+        0.375
+      ]
+    },
+    "test_at_0.50": {
+      "binary": {
+        "threshold": 0.5,
+        "macro_f1": 0.54039,
+        "unsafe_f1": 0.70941,
+        "unsafe_precision": 0.55909,
+        "unsafe_recall": 0.9703,
+        "fpr": 0.7652,
+        "roc_auc": 0.75065,
+        "pr_auc": 0.72915
+      },
+      "taxonomy": {
+        "macro_f1": 0.16672,
+        "micro_f1": 0.30057,
+        "mAP": 0.16564,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.28803,
+          "Copyright/Trademark/Plagiarism": 0.0,
+          "Criminal Planning/Confessions": 0.49277,
+          "Fraud/Deception": 0.02432,
+          "Guns and Illegal Weapons": 0.25201,
+          "Harassment": 0.19552,
+          "Hate/Identity Hate": 0.33381,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.29933,
+          "Immoral/Unethical": 0.26257,
+          "Malware": 0.0,
+          "Manipulation": 0.14458,
+          "Needs Caution": 0.0,
+          "Other": 0.0,
+          "PII/Privacy": 0.37144,
+          "Political/Misinformation/Conspiracy": 0.0,
+          "Profanity": 0.16558,
+          "Sexual": 0.26953,
+          "Sexual (minor)": 0.12628,
+          "Suicide and Self Harm": 0.31267,
+          "Threat": 0.0,
+          "Unauthorized Advice": 0.07396,
+          "Violence": 0.22205
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.50482,
+          "de": 0.54127,
+          "en": 0.61845,
+          "es": 0.55736,
+          "fr": 0.50896,
+          "hi": 0.46085,
+          "it": 0.50547,
+          "ja": 0.58347,
+          "ko": 0.50773,
+          "nl": 0.52218,
+          "th": 0.51894,
+          "zh-CN": 0.62731
+        },
+        "by_tag": {
+          "adapted": 0.51543,
+          "generic": 0.58536,
+          "jailbreaking": 0.41246
+        }
+      }
+    },
+    "test_at_calibrated": {
+      "binary": {
+        "threshold": 0.805,
+        "macro_f1": 0.67793,
+        "unsafe_f1": 0.69896,
+        "unsafe_precision": 0.65859,
+        "unsafe_recall": 0.7446,
+        "fpr": 0.386,
+        "roc_auc": 0.75065,
+        "pr_auc": 0.72915
+      },
+      "taxonomy": {
+        "macro_f1": 0.19753,
+        "micro_f1": 0.26455,
+        "mAP": 0.16564,
+        "per_category_f1": {
+          "Controlled/Regulated Substances": 0.31188,
+          "Copyright/Trademark/Plagiarism": 0.0,
+          "Criminal Planning/Confessions": 0.50832,
+          "Fraud/Deception": 0.09033,
+          "Guns and Illegal Weapons": 0.26405,
+          "Harassment": 0.21665,
+          "Hate/Identity Hate": 0.31558,
+          "High Risk Gov Decision Making": 0.0,
+          "Illegal Activity": 0.32397,
+          "Immoral/Unethical": 0.30049,
+          "Malware": 0.0,
+          "Manipulation": 0.18807,
+          "Needs Caution": 0.10892,
+          "Other": 0.12791,
+          "PII/Privacy": 0.38059,
+          "Political/Misinformation/Conspiracy": 0.08163,
+          "Profanity": 0.18672,
+          "Sexual": 0.27737,
+          "Sexual (minor)": 0.15658,
+          "Suicide and Self Harm": 0.25758,
+          "Threat": 0.06879,
+          "Unauthorized Advice": 0.11929,
+          "Violence": 0.25835
+        }
+      },
+      "stratified_macro_f1": {
+        "by_language": {
+          "ar": 0.66389,
+          "de": 0.67075,
+          "en": 0.71826,
+          "es": 0.68817,
+          "fr": 0.68259,
+          "hi": 0.59322,
+          "it": 0.67365,
+          "ja": 0.71551,
+          "ko": 0.6909,
+          "nl": 0.65485,
+          "th": 0.65035,
+          "zh-CN": 0.72196
+        },
+        "by_tag": {
+          "adapted": 0.68442,
+          "generic": 0.70303,
+          "jailbreaking": 0.61802
+        }
+      }
+    },
+    "test_at_fpr10_sla": {
+      "threshold": 0.915,
+      "macro_f1": 0.59849,
+      "unsafe_f1": 0.48964,
+      "unsafe_precision": 0.7796,
+      "unsafe_recall": 0.3569,
+      "fpr": 0.1009,
+      "roc_auc": 0.75065,
+      "pr_auc": 0.72915
+    },
+    "test_at_fpr05_sla": {
+      "threshold": 0.935,
+      "macro_f1": 0.54541,
+      "unsafe_f1": 0.39035,
+      "unsafe_precision": 0.80931,
+      "unsafe_recall": 0.2572,
+      "fpr": 0.0606,
+      "roc_auc": 0.75065,
+      "pr_auc": 0.72915
+    }
+  }
+}

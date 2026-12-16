@@ -1,0 +1,282 @@
+[
+  {
+    "layer_idx": 0,
+    "block_influence": 0.929419,
+    "importance_rank": 1,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 1,
+    "block_influence": 0.15879,
+    "importance_rank": 3,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 2,
+    "block_influence": 0.145178,
+    "importance_rank": 6,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 3,
+    "block_influence": 0.150511,
+    "importance_rank": 5,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 4,
+    "block_influence": 0.156814,
+    "importance_rank": 4,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 5,
+    "block_influence": 0.114681,
+    "importance_rank": 7,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 6,
+    "block_influence": 0.101092,
+    "importance_rank": 9,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 7,
+    "block_influence": 0.089627,
+    "importance_rank": 14,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 8,
+    "block_influence": 0.085237,
+    "importance_rank": 17,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 9,
+    "block_influence": 0.092048,
+    "importance_rank": 11,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 10,
+    "block_influence": 0.085765,
+    "importance_rank": 16,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 11,
+    "block_influence": 0.080713,
+    "importance_rank": 18,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 12,
+    "block_influence": 0.052103,
+    "importance_rank": 26,
+    "kept_in_L24": false,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 13,
+    "block_influence": 0.055617,
+    "importance_rank": 25,
+    "kept_in_L24": false,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 14,
+    "block_influence": 0.065595,
+    "importance_rank": 22,
+    "kept_in_L24": true,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 15,
+    "block_influence": 0.074208,
+    "importance_rank": 20,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 16,
+    "block_influence": 0.105101,
+    "importance_rank": 8,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  },
+  {
+    "layer_idx": 17,
+    "block_influence": 0.089872,
+    "importance_rank": 12,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 18,
+    "block_influence": 0.078955,
+    "importance_rank": 19,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 19,
+    "block_influence": 0.094967,
+    "importance_rank": 10,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 20,
+    "block_influence": 0.0898,
+    "importance_rank": 13,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 21,
+    "block_influence": 0.08804,
+    "importance_rank": 15,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 22,
+    "block_influence": 0.068332,
+    "importance_rank": 21,
+    "kept_in_L24": true,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 23,
+    "block_influence": 0.057451,
+    "importance_rank": 23,
+    "kept_in_L24": true,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 24,
+    "block_influence": 0.050937,
+    "importance_rank": 27,
+    "kept_in_L24": false,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 25,
+    "block_influence": 0.048443,
+    "importance_rank": 28,
+    "kept_in_L24": false,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 26,
+    "block_influence": 0.05705,
+    "importance_rank": 24,
+    "kept_in_L24": true,
+    "kept_in_L20": false,
+    "kept_in_L16": false,
+    "kept_in_L12": false,
+    "kept_in_L8": false
+  },
+  {
+    "layer_idx": 27,
+    "block_influence": 0.454752,
+    "importance_rank": 2,
+    "kept_in_L24": true,
+    "kept_in_L20": true,
+    "kept_in_L16": true,
+    "kept_in_L12": true,
+    "kept_in_L8": true
+  }
+]
