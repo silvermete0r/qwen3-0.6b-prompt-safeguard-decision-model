@@ -20,7 +20,7 @@
 Converting `Qwen3-0.6B` from an autoregressive causal language model into a single-pass prompt safety decision model involves three structural modifications:
 
 1. **Generative Head & KV Cache Removal (`-155.58M` parameters):** Removes the `Linear(1024 -> 151,936)` vocabulary projection and disables KV caching (`use_cache=False`), eliminating 26.1% of backbone parameters and multi-token decoding overhead.
-2. **Depth Pruning (`L28 -> L1`):** Evaluates contiguous prefix truncation (**Top-Down / TD**) against ShortGPT angular-drift layer selection (**Block Influence / BI**, $1 - \cos(h_{\text{in}}, h_{\text{out}})$).
+2. **Depth Pruning (`L28 -> L1`):** Evaluates contiguous prefix truncation (**Top-Down / TD**) against **Block Influence / BI** weighted truncation.
 3. **Dual Sequence Pooling & Shared Multi-Task Trunk (`+0.80M` parameters):**
    - **Last-Token Pooling** (`RMSNorm(1024)`): Captures sequence-level causal context at the final non-padding token.
    - **Masked Attention Pooling** (`Linear(1024 -> 1) + RMSNorm(1024)`): Aggregates localized trigger spans across valid tokens.
